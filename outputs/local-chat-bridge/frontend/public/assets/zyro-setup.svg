@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="416" viewBox="0 0 640 416" fill="none">
+  <defs>
+    <pattern id="checks" width="58" height="58" patternUnits="userSpaceOnUse">
+      <path fill="#a3c150" d="M0 0h29v29H0zm29 29h29v29H29z"/>
+    </pattern>
+    <linearGradient id="rim" x1="344" y1="100" x2="480" y2="325" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7d2ff"/>
+      <stop offset="1" stop-color="#b091e7"/>
+    </linearGradient>
+  </defs>
+  <path fill="#d6ed8a" d="M0 0h640v416H0z"/>
+  <path fill="#bdde64" d="M0 275 640 51v128L0 403z"/>
+  <path fill="url(#checks)" d="M0 291 640 67v96L0 387z"/>
+  <path stroke="#f7ffd2" stroke-width="3" opacity=".8" d="m-30 247 700-244M-30 421l700-244"/>
+  <g stroke="#242518" stroke-width="6" stroke-linecap="round">
+    <path d="m91 197 90-24m-116 66 145-38m-96 56 60-16"/>
+  </g>
+  <g transform="rotate(13 383 218)" stroke="#241b2b" stroke-width="4" stroke-linejoin="round">
+    <path fill="#7655a5" d="M343 65h55v35h-55z"/>
+    <rect x="333" y="47" width="78" height="26" rx="8" fill="#aa8adc"/>
+    <rect x="327" y="42" width="78" height="25" rx="8" fill="#dfc9fb"/>
+    <path fill="#ae8fdf" d="m451 106 15-22 26 17-15 22z"/>
+    <circle cx="392" cy="225" r="128" fill="#7854a6"/>
+    <path d="m459 323 15 8m3-22 15 8m-89 32 13 4m4-8 15 3" stroke="#362544" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="376" cy="213" r="128" fill="url(#rim)"/>
+    <circle cx="376" cy="213" r="105" fill="#fff8df"/>
+    <path d="M376 125a88 88 0 0 1 88 88" stroke="#f18d56" stroke-width="11" stroke-linecap="round"/>
+    <path d="M376 118v19m0 152v19m-95-95h19m152 0h19m-162-67 13 13m108 108 13 13m0-134-13 13M322 267l-13 13" stroke-width="3" stroke-linecap="round"/>
+    <path d="m376 213 50-65-35 75z" fill="#f79d61" stroke-width="3"/>
+    <circle cx="376" cy="213" r="8" fill="#241b2b" stroke="none"/>
+    <path d="M338 251h76" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+    <text x="376" y="277" text-anchor="middle" fill="#241b2b" stroke="none" font-family="system-ui, sans-serif" font-weight="850" font-size="23" letter-spacing="2">60 SEC</text>
+  </g>
+  <g stroke="#25271a" stroke-width="3" stroke-linejoin="round">
+    <path fill="#f6ab75" d="m511 88 28-45-3 29 26-8-37 44 5-25z"/>
+    <path fill="#fff9dd" d="M181 291c4 17 8 21 25 25-17 4-21 8-25 25-4-17-8-21-25-25 17-4 21-8 25-25z"/>
+    <path fill="#fff9dd" d="M551 269c3 11 5 13 16 16-11 3-13 5-16 16-3-11-5-13-16-16 11-3 13-5 16-16z"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "zyro-local-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.2.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.0",
+    "lucide-react": "latest",
+    "motion": "^12.0.0",
+    "next": "latest",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.2.0"
+  }
+}

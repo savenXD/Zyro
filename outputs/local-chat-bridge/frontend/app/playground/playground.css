@@ -1,0 +1,198 @@
+.playground {
+  --chat-width: 48rem;
+  --chat-gutter: clamp(.75rem, 4vw, 1.5rem);
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  height: max(24rem, calc(100dvh - 69px));
+  background: #101010;
+  color: #f5f3f0;
+}
+.playground-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  padding-block: .75rem;
+}
+.playground-bar h1 { font-size: 1rem; font-weight: 700; }
+.playground .connection {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #bdb9c0;
+  font-size: .78rem;
+}
+.playground .connection i {
+  width: .45rem;
+  height: .45rem;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.playground .connection[data-state="ready"] { color: #d3ee9e; }
+.playground .connection[data-state="ready"] i { background: currentColor; }
+
+.chat-scroll { overflow-y: auto; scrollbar-gutter: stable both-edges; scrollbar-color: #5f5266 transparent; }
+.chat-empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .65rem;
+  max-width: var(--chat-width);
+  min-height: 100%;
+  margin-inline: auto;
+  padding: 1.5rem var(--chat-gutter);
+  text-align: center;
+}
+.chat-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid #5d4c70;
+  border-radius: .9rem;
+  background: #2a2134;
+  color: #dfcaff;
+}
+.chat-empty h2 {
+  font: 700 clamp(1.9rem, 5.5vw, 3.25rem)/1.05 "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.chat-empty p { color: #c0bdc3; font-size: .97rem; text-wrap: balance; }
+.playground .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .65rem; }
+.playground .suggestions button {
+  padding: .45rem .8rem;
+  border: 1px solid #48424b;
+  border-radius: .7rem;
+  color: #e2dce5;
+  font-size: .8rem;
+}
+.playground .suggestions button:hover { background: #242025; border-color: #7e6a91; }
+
+.chat-thread {
+  max-width: var(--chat-width);
+  margin-inline: auto;
+  padding: 1.25rem var(--chat-gutter) 1rem;
+}
+.chat-turn {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1.85rem;
+  overflow-wrap: anywhere;
+}
+.chat-turn:last-child { padding-bottom: 0; }
+.chat-user {
+  justify-self: end;
+  max-width: min(85%, 34rem);
+  padding: .65rem 1rem;
+  border: 1px solid #514463;
+  border-radius: 1.15rem 1.15rem .3rem 1.15rem;
+  background: #2b2236;
+  white-space: pre-wrap;
+}
+.chat-reply { min-width: 0; padding-right: min(8%, 3.25rem); }
+.chat-reply .suggestions { justify-content: flex-start; }
+.chat-reply-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .75rem; margin-bottom: .25rem; }
+.chat-reply-heading strong { font-size: .86rem; color: #e3d3f5; }
+.response-time { color: #aba5ad; font: .76rem/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.chat-notice { color: #bcb8bf; }
+.chat-error { color: #ffc7b5; }
+.reply-text { white-space: pre-wrap; }
+
+.chat-compose { padding: .75rem var(--chat-gutter) max(1rem, env(safe-area-inset-bottom)); }
+.chat-composer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .5rem;
+  max-width: calc(var(--chat-width) - 2 * var(--chat-gutter));
+  margin-inline: auto;
+  padding: .5rem;
+  border: 1px solid #4b454f;
+  border-radius: 1.15rem;
+  background: #1e1b21;
+}
+.chat-composer:focus-within { border-color: #a48ab9; }
+.chat-composer textarea {
+  min-width: 0;
+  min-height: 3rem;
+  max-height: 10rem;
+  padding: .25rem .4rem;
+  border: 0;
+  border-radius: .5rem;
+  outline: none;
+  background: transparent;
+  color: #f5f3f0;
+  resize: none;
+  font-size: 1rem;
+}
+.chat-composer textarea::placeholder { color: #aaa2af; }
+.chat-send {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: .75rem;
+  background: #dec9fa;
+  color: #1e142a;
+}
+.chat-send:not(:disabled):hover { background: #f0e0ff; }
+.chat-send:disabled { background: #403647; color: #e1d7e6; opacity: 1; cursor: default; }
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .playground .suggestions button { min-height: 44px; }
+}
+
+.chat-attach {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #514758;
+  border-radius: .75rem;
+  color: #e3d3f5;
+}
+.chat-attach:hover { background: #372c40; }
+.chat-file-list, .chat-file-error { grid-column: 1 / -1; }
+.chat-file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  max-height: 8rem;
+  overflow: auto;
+}
+.chat-file-list li, .chat-sent-files li {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline-start: .55rem;
+  border-radius: .45rem;
+  background: #30263a;
+  color: #eee2fc;
+  font-size: .81rem;
+}
+.chat-file-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-file-list button { display: grid; place-items: center; flex: none; min-width: 44px; min-height: 44px; }
+.chat-file-error { max-width: var(--chat-width); margin: .25rem auto .5rem; color: #ffc7b5; font-size: .85rem; }
+.chat-sent-files { display: grid; gap: .3rem; margin-top: .65rem; }
+.chat-sent-files li { padding: .3rem .45rem; overflow-wrap: anywhere; }
+.chat-sent-files svg, .chat-attachment-download svg { flex: none; }
+.chat-reply-files { display: grid; gap: .6rem; margin-block: .7rem; justify-items: start; }
+.chat-attachment-download {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid #594966;
+  border-radius: .65rem;
+  color: #f1e3ff;
+  background: #251e2d;
+}
+.chat-attachment-download:hover { border-color: #ab91c4; }
+.chat-attachment-download img { display: block; width: auto; max-width: 100%; max-height: 24rem; object-fit: contain; }
+.chat-attachment-download span { display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: .5rem .75rem; }
+.chat-file-list button:focus-visible { outline-offset: -3px; }

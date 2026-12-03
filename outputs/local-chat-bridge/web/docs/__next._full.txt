@@ -1,0 +1,167 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+8:"/_next/static/chunks/2chjyt3yy--8k.js"
+9:I[80938,["$2","$8"],"SmoothScroll"]
+a:I[5014,["$2","$8"],"default"]
+10:"ViewportBoundary"
+11:I[97367,["$2"],"$10"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+15:"$Sreact.suspense"
+17:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/38x30hvq_3h--.css","style"]
+:HL["/_next/static/chunks/00wa57od6kby3.css","style"]
+:HL["/assets/zyro-wordmark.webp","image"]
+6:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","$L9",null,{"coast":false}],["$","a",null,{"href":"#main","className":"skip-link","children":"Skip to content"}],["$","header",null,{"className":"site-header","children":["$","nav",null,{"className":"page-shell top-nav","aria-label":"Main navigation","children":[["$","a",null,{"href":"/","aria-label":"Zyro Local home","className":"wordmark","children":["$","img",null,{"src":"/assets/zyro-wordmark.webp","alt":"zyro.","width":"105","height":"37"}]}],["$","div",null,{"className":"nav-links","children":[["$","a","/",{"href":"/","aria-current":"$undefined","children":"Overview"}],["$","a","/playground/",{"href":"/playground/","aria-current":"$undefined","children":"Playground"}],["$","a","/docs/",{"href":"/docs/","aria-current":"page","children":"Docs"}]]}],["$","a",null,{"className":"steal-api","href":"/setup/","aria-current":"$undefined","children":[["$","$La",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"$undefined","size":15,"aria-hidden":true}]," Steal API"]}]]}]}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"docs-page","id":"docs","children":["$","div",null,{"className":"page-shell docs-layout","children":[["$","header",null,{"className":"docs-intro","children":[["$","p",null,{"className":"docs-kicker","children":"Zyro Local documentation"}],["$","h1",null,{"children":"Connect a project."}],["$","p",null,{"children":"Zyro exposes an OpenAI-compatible text API on your computer. The browser extension sends prompts through your signed-in ChatGPT tab and returns the finished text to your app."}]]}],["$","nav",null,{"className":"docs-contents","aria-label":"On this page","children":[["$","h2",null,{"children":"On this page"}],["$","ul",null,{"children":[["$","li","setup",{"children":["$","a",null,{"href":"#setup","children":"Quick start"}]}],["$","li","first-request",{"children":["$","a",null,{"href":"#first-request","children":"Send your first request"}]}],["$","li","api-settings",{"children":["$","a",null,{"href":"#api-settings","children":"API settings"}]}],["$","li","javascript",{"children":["$","a",null,{"href":"#javascript","children":"JavaScript example"}]}],["$","li","attachments",{"children":["$","a",null,{"href":"#attachments","children":"Images and documents"}]}],["$","li","integration-contract",{"children":["$","a",null,{"href":"#integration-contract","children":"Website integration contract"}]}],["$","li","fresh-chat",{"children":["$","a",null,{"href":"#fresh-chat","children":"Choose a conversation"}]}],["$","li","browser-apps",{"children":["$","a",null,{"href":"#browser-apps","children":"Browser apps"}]}],["$","li","troubleshooting",{"children":["$","a",null,{"href":"#troubleshooting","children":"Troubleshooting"}]}]]}]]}],"$Lb"]}]}]}],"$Lc"],["$Ld","$Le"],"$Lf"]}],"p":false,"v":null}}]]
+5:[["children",{"s":"docs","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"}]]
+0:{"P":null,"c":["","docs",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/38x30hvq_3h--.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1ua2kfq9s-me6.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/38x30hvq_3h--.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"PA0VW44jcEGzYdRua0v5D"}
+18:I[80938,["$2","$8"],"CopyButton"]
+1f:I[97367,["$2"],"OutletBoundary"]
+6:C
+b:["$","article",null,{"className":"docs-article","children":[["$","section",null,{"id":"setup","children":[["$","h2",null,{"children":"Quick start"}],["$","ol",null,{"children":[["$","li",null,{"children":["Install Node.js 22 or newer, extract the Zyro ZIP, and open a terminal inside ",["$","code",null,{"children":"local-chat-bridge"}],"."]}],["$","li",null,{"children":["Run ",["$","code",null,{"children":"node server.mjs"}]," and leave the terminal open. The relay listens at ",["$","code",null,{"children":"http://127.0.0.1:8765"}],"."]}],["$","li",null,{"children":["In Chrome, Edge, or Brave, open Manage Extensions, turn on Developer mode, and use Load unpacked to select ",["$","strong",null,{"children":"Zyro Browser Extension"}],"."]}],["$","li",null,{"children":["Sign in to ChatGPT in that browser profile. Open the ",["$","a",null,{"href":"/playground/","children":"Playground"}]," and send a message to check the connection."]}]]}],["$","p",null,{"children":["For illustrated steps and browser-specific extension addresses, see the ",["$","a",null,{"href":"/setup/","children":"setup guide"}],"."]}]]}],["$","section",null,{"id":"first-request","children":[["$","h2",null,{"children":"Send your first request"}],["$","p",null,{"children":["Run this command on the same computer as the relay. The ",["$","code",null,{"children":"messages"}]," array supplies the input, and the completed answer is in ",["$","code",null,{"children":"choices[0].message.content"}],"."]}],["$","figure",null,{"className":"docs-example","children":[["$","figcaption",null,{"children":[["$","span",null,{"children":"cURL · Chat completion"}],["$","$L18",null,{"value":"curl --fail-with-body http://127.0.0.1:8765/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"zyro-local\",\n    \"messages\": [\n      {\"role\": \"user\", \"content\": \"Explain recursion.\"}\n    ]\n  }'","label":"cURL request"}]]}],["$","pre",null,{"children":["$","code",null,{"children":"curl --fail-with-body http://127.0.0.1:8765/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"zyro-local\",\n    \"messages\": [\n      {\"role\": \"user\", \"content\": \"Explain recursion.\"}\n    ]\n  }'"}]}]]}],["$","p",null,{"children":["Send ",["$","code",null,{"children":"stream: false"}]," or omit it. Zyro returns one complete text response. The attachment API can return files alongside the text. The relay does not stream tokens or accept tool calls."]}]]}],["$","section",null,{"id":"api-settings","children":[["$","h2",null,{"children":"API settings"}],["$","p",null,{"children":["Use the base URL with an SDK and the complete endpoint for a raw HTTP request. The ",["$","code",null,{"children":"zyro-local"}]," model name routes your request to the selected ChatGPT tab. Choose the actual model in that tab."]}],["$","dl",null,{"className":"docs-settings","children":[["$","div",null,{"children":[["$","dt",null,{"children":"OpenAI-compatible base URL"}],["$","dd",null,{"children":[["$","code",null,{"children":"http://127.0.0.1:8765/v1"}],["$","$L18",null,{"value":"http://127.0.0.1:8765/v1","label":"OpenAI base URL"}]]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"Groq SDK base URL"}],["$","dd",null,{"children":[["$","code",null,{"children":"http://127.0.0.1:8765"}],["$","$L18",null,{"value":"http://127.0.0.1:8765","label":"Groq base URL"}]]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"Direct completion URL · POST"}],["$","dd",null,{"children":[["$","code",null,{"children":"http://127.0.0.1:8765/zyro/gpt-6.2-sol"}],["$","$L18",null,{"value":"http://127.0.0.1:8765/zyro/gpt-6.2-sol","label":"direct endpoint"}]]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"Model"}],["$","dd",null,{"children":["$","code",null,{"children":"zyro-local"}]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"API key"}],["$","dd",null,{"children":["Use the placeholder ",["$","code",null,{"children":"zyro-local"}]," if your SDK requires a value."]}]]}]]}]]}],["$","section",null,{"id":"javascript","children":[["$","h2",null,{"children":"JavaScript example"}],["$","p",null,{"children":["Install the ",["$","code",null,{"children":"openai"}]," package in your Node.js project, then point the client at the local base URL. The longer timeout gives ChatGPT time to finish, and disabling automatic retries avoids sending the same prompt twice after an interruption."]}],"$L19"]}],"$L1a","$L1b","$L1c","$L1d","$L1e"]}]
+c:["$","footer",null,{"className":"site-footer-shell","children":["$","div",null,{"className":"page-shell site-footer","children":[["$","a",null,{"href":"/","aria-label":"Zyro Local home","className":"wordmark","children":["$","img",null,{"src":"/assets/zyro-wordmark.webp","alt":"zyro.","width":"105","height":"37"}]}],["$","a",null,{"href":"/playground/","children":["Playground ",["$","$La",null,{"ref":"$undefined","icon":"$7:0:1:d:r:props:children:0:2:props:children:props:children:2:props:children:0:props:icon","className":"$undefined","size":15,"aria-hidden":true}]]}],["$","a",null,{"href":"/docs/","children":["Docs ",["$","$La",null,{"ref":"$undefined","icon":"$7:0:1:d:r:props:children:0:2:props:children:props:children:2:props:children:0:props:icon","className":"$undefined","size":15,"aria-hidden":true}]]}],["$","a",null,{"href":"/downloads/zyro-local.zip","download":true,"className":"footer-download","children":["Download",["$","$La",null,{"ref":"$undefined","icon":{"name":"arrow-down-to-line","size":24,"node":[["path",{"d":"M12 17V3","key":"1cwfxf"}],["path",{"d":"m6 11 6 6 6-6","key":"12ii2o"}],["path",{"d":"M19 21H5","key":"150jfl"}]]},"className":"$undefined","size":17,"aria-hidden":true}]]}]]}]}]
+d:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/00wa57od6kby3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+e:["$","script","script-0",{"src":"/_next/static/chunks/2chjyt3yy--8k.js","async":true,"nonce":"$undefined"}]
+f:["$","$L1f",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]
+19:["$","figure",null,{"className":"docs-example","children":[["$","figcaption",null,{"children":[["$","span",null,{"children":"JavaScript · OpenAI client"}],["$","$L18",null,{"value":"import OpenAI from 'openai';\n\nconst zyro = new OpenAI({\n  baseURL: 'http://127.0.0.1:8765/v1',\n  apiKey: 'zyro-local',\n  maxRetries: 0,\n  timeout: 360_000,\n});\n\nconst reply = await zyro.chat.completions.create({\n  model: 'zyro-local',\n  messages: [{ role: 'user', content: 'Explain recursion.' }],\n  stream: false,\n});\n\nconsole.log(reply.choices[0].message.content);","label":"JavaScript example"}]]}],["$","pre",null,{"children":["$","code",null,{"children":"import OpenAI from 'openai';\n\nconst zyro = new OpenAI({\n  baseURL: 'http://127.0.0.1:8765/v1',\n  apiKey: 'zyro-local',\n  maxRetries: 0,\n  timeout: 360_000,\n});\n\nconst reply = await zyro.chat.completions.create({\n  model: 'zyro-local',\n  messages: [{ role: 'user', content: 'Explain recursion.' }],\n  stream: false,\n});\n\nconsole.log(reply.choices[0].message.content);"}]}]]}]
+21:T5ad,import { readFile, writeFile } from 'node:fs/promises';
+import { basename } from 'node:path';
+import { randomUUID } from 'node:crypto';
+
+const [screenshot, document] = await Promise.all([
+  readFile('screenshot.png'),
+  readFile('brief.pdf'),
+]);
+
+const requestId = randomUUID();
+const response = await fetch('http://127.0.0.1:8765/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Idempotency-Key': requestId,
+  },
+  body: JSON.stringify({
+    model: 'zyro-local',
+    stream: false,
+    messages: [{
+      role: 'user',
+      content: [
+        { type: 'text', text: 'Compare these files and create a short PDF summary.' },
+        { type: 'image_url', image_url: {
+          url: 'data:image/png;base64,' + screenshot.toString('base64'),
+        }},
+        { type: 'file', file: {
+          filename: 'brief.pdf',
+          file_data: 'data:application/pdf;base64,' + document.toString('base64'),
+        }},
+      ],
+    }],
+  }),
+  signal: AbortSignal.timeout(360_000),
+});
+
+const body = await response.json();
+if (!response.ok) throw new Error(body.error.message);
+const message = body.choices[0].message;
+console.log(message.content);
+for (const file of message.attachments ?? []) {
+  const bytes = Buffer.from(file.dataUrl.split(',', 2)[1], 'base64');
+  await writeFile(basename(file.name), bytes, { flag: 'wx' });
+}
+for (const warning of message.attachment_errors ?? []) console.warn(warning);22:T5ad,import { readFile, writeFile } from 'node:fs/promises';
+import { basename } from 'node:path';
+import { randomUUID } from 'node:crypto';
+
+const [screenshot, document] = await Promise.all([
+  readFile('screenshot.png'),
+  readFile('brief.pdf'),
+]);
+
+const requestId = randomUUID();
+const response = await fetch('http://127.0.0.1:8765/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Idempotency-Key': requestId,
+  },
+  body: JSON.stringify({
+    model: 'zyro-local',
+    stream: false,
+    messages: [{
+      role: 'user',
+      content: [
+        { type: 'text', text: 'Compare these files and create a short PDF summary.' },
+        { type: 'image_url', image_url: {
+          url: 'data:image/png;base64,' + screenshot.toString('base64'),
+        }},
+        { type: 'file', file: {
+          filename: 'brief.pdf',
+          file_data: 'data:application/pdf;base64,' + document.toString('base64'),
+        }},
+      ],
+    }],
+  }),
+  signal: AbortSignal.timeout(360_000),
+});
+
+const body = await response.json();
+if (!response.ok) throw new Error(body.error.message);
+const message = body.choices[0].message;
+console.log(message.content);
+for (const file of message.attachments ?? []) {
+  const bytes = Buffer.from(file.dataUrl.split(',', 2)[1], 'base64');
+  await writeFile(basename(file.name), bytes, { flag: 'wx' });
+}
+for (const warning of message.attachment_errors ?? []) console.warn(warning);1a:["$","section",null,{"id":"attachments","children":[["$","h2",null,{"children":"Send and receive images and documents"}],["$","p",null,{"children":["In the ",["$","a",null,{"href":"/playground/","children":"Playground"}],", use the paperclip, drop files onto the composer, or paste an image. Add a prompt explaining what to do with the files. If ChatGPT returns a file Zyro can read, the reply shows a download link and previews supported images."]}],["$","p",null,{"children":["Through the API, give the final user message a ",["$","code",null,{"children":"content"}]," array. Include a ",["$","code",null,{"children":"text"}]," part plus the image or document parts. Use base64 data URLs. Earlier messages continue to use text strings."]}],["$","dl",null,{"className":"docs-settings","children":[["$","div",null,{"children":[["$","dt",null,{"children":"Image input"}],["$","dd",null,{"children":[["$","code",null,{"children":"type: \"image_url\""}]," with ",["$","code",null,{"children":"image_url.url"}],". Supports PNG, JPEG, and non-animated GIF."]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"Document input"}],["$","dd",null,{"children":[["$","code",null,{"children":"type: \"file\""}]," with ",["$","code",null,{"children":"file.filename"}]," and ",["$","code",null,{"children":"file.file_data"}],". Supports PDF, DOCX, TXT, Markdown, CSV, TSV, XLSX, and PPTX."]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"Attachment limits"}],["$","dd",null,{"children":"Up to four files and 10 MiB total in each direction. A file must be nonempty with a matching filename extension and MIME type. The selected ChatGPT account and model may apply their own upload limits."}]]}]]}],["$","p",null,{"children":"Run this example from a local Node.js backend. It sends a PNG and PDF, then saves any attachments returned with the reply."}],["$","figure",null,{"className":"docs-example","children":[["$","figcaption",null,{"children":[["$","span",null,{"children":"JavaScript · Send and save files"}],["$","$L18",null,{"value":"$21","label":"attachment example"}]]}],["$","pre",null,{"children":["$","code",null,{"children":"$22"}]}]]}],"$L23","$L24","$L25","$L26"]}]
+27:T4b2,Zyro Local integration contract
+Relay: http://127.0.0.1:8765 (loopback only; same computer as ChatGPT)
+Endpoint: POST /v1/chat/completions; models: GET /v1/models
+Request: application/json; model zyro-local; stream false; n 1
+messages: role + nonempty text; final role user. Final user content can be
+an array with text plus image_url or file parts. Use inline base64 data URLs.
+image_url.image_url.url is the image data URL. file.file contains filename
+and file_data. Send a matching MIME type; max 4 files / 10 MiB total.
+Read choices[0].message.content; it can be empty for a file-only reply.
+Optional message.attachments: [{ name, dataUrl }]. Decode base64 for downloads.
+Optional message.attachment_errors: string[]; keep the text when a file fails.
+One request at a time; wait for completion. Allow up to 360 seconds client-side.
+Headers: Idempotency-Key for a stable request id; X-Zyro-New-Chat: 1 for a new tab.
+Treat network errors or submission_unknown as ambiguous. Never auto-resubmit
+with a new key. Check the selected ChatGPT tab before retrying.
+Use a local backend or explicitly allow the exact browser development origin.
+No live stream, tools, remote input URLs, or upload-by-file-id.28:T4b2,Zyro Local integration contract
+Relay: http://127.0.0.1:8765 (loopback only; same computer as ChatGPT)
+Endpoint: POST /v1/chat/completions; models: GET /v1/models
+Request: application/json; model zyro-local; stream false; n 1
+messages: role + nonempty text; final role user. Final user content can be
+an array with text plus image_url or file parts. Use inline base64 data URLs.
+image_url.image_url.url is the image data URL. file.file contains filename
+and file_data. Send a matching MIME type; max 4 files / 10 MiB total.
+Read choices[0].message.content; it can be empty for a file-only reply.
+Optional message.attachments: [{ name, dataUrl }]. Decode base64 for downloads.
+Optional message.attachment_errors: string[]; keep the text when a file fails.
+One request at a time; wait for completion. Allow up to 360 seconds client-side.
+Headers: Idempotency-Key for a stable request id; X-Zyro-New-Chat: 1 for a new tab.
+Treat network errors or submission_unknown as ambiguous. Never auto-resubmit
+with a new key. Check the selected ChatGPT tab before retrying.
+Use a local backend or explicitly allow the exact browser development origin.
+No live stream, tools, remote input URLs, or upload-by-file-id.1b:["$","section",null,{"id":"integration-contract","children":[["$","h2",null,{"children":"Website integration contract"}],["$","p",null,{"children":"Give this contract to a coding agent building against Zyro. It includes the request and reply fields, retry behavior, and local browser access rules."}],["$","figure",null,{"className":"docs-example","children":[["$","figcaption",null,{"children":[["$","span",null,{"children":"Integration contract"}],["$","$L18",null,{"value":"$27","label":"integration contract"}]]}],["$","pre",null,{"children":["$","code",null,{"children":"$28"}]}]]}],["$","h3",null,{"children":"Errors and retries"}],["$","dl",null,{"className":"docs-troubleshooting","children":[["$","dt",null,{"children":"HTTP 400 · Invalid request"}],["$","dd",null,{"children":"Check supported fields, message roles, attachment types and size. Fix the request before trying again."}],["$","dt",null,{"children":"HTTP 403 · Origin rejected"}],["$","dd",null,{"children":"Use the exact relay host and register the website’s exact loopback origin if calling from a browser."}],"$L29","$L2a","$L2b","$L2c","$L2d","$L2e"]}]]}]
+1c:["$","section",null,{"id":"fresh-chat","children":[["$","h2",null,{"children":"Choose a conversation"}],["$","p",null,{"children":["By default, requests continue in the ChatGPT tab Zyro found or the one you selected. To switch conversations, open the tab you want and choose ",["$","strong",null,{"children":"Use this tab"}]," in the extension popup."]}],["$","p",null,{"children":["To isolate a single API request, send ",["$","code",null,{"children":"X-Zyro-New-Chat: 1"}],". Zyro opens a new visible ChatGPT tab for that request. Later default requests still use the selected tab. To change the default, use ",["$","strong",null,{"children":"New ChatGPT tab"}]," in the popup."]}]]}]
+1d:["$","section",null,{"id":"browser-apps","children":[["$","h2",null,{"children":"Browser apps"}],["$","p",null,{"children":["You can call the relay through your app’s local backend. For direct requests from a browser development server, set ",["$","code",null,{"children":"ZYRO_ALLOWED_ORIGINS"}]," before starting Zyro. Use exact loopback origins, such as ",["$","code",null,{"children":"http://localhost:5173"}],", separated by commas if you have more than one."]}],["$","p",null,{"children":"The relay listens only on this computer. The selected ChatGPT tab sends messages to ChatGPT through your signed-in session, and the conversation is handled by ChatGPT as usual."}]]}]
+1e:["$","section",null,{"id":"troubleshooting","children":[["$","h2",null,{"children":"Troubleshooting"}],["$","dl",null,{"className":"docs-troubleshooting","children":[["$","dt",null,{"children":"Connection refused"}],["$","dd",null,{"children":["Run ",["$","code",null,{"children":"node server.mjs"}]," from the extracted folder. Check that your project uses ",["$","code",null,{"children":"http://127.0.0.1:8765"}]," for the relay host and port."]}],["$","dt",null,{"children":"Extension disconnected · HTTP 503"}],["$","dd",null,{"children":"Leave the browser open, check that Zyro Local is enabled, and sign in to ChatGPT in that profile. Reload the extension from Manage Extensions after updating it."}],["$","dt",null,{"children":"Another prompt is running · HTTP 409"}],["$","dd",null,{"children":"Zyro handles one request at a time across the Playground and API. Wait for it to finish before sending another."}]]}]]}]
+23:["$","h3",null,{"children":"Reply format and file lifetime"}]
+24:["$","p",null,{"children":["Read the text at ",["$","code",null,{"children":"choices[0].message.content"}],". For a file-only reply it can be an empty string. When available, ",["$","code",null,{"children":"choices[0].message.attachments"}]," contains objects with ",["$","code",null,{"children":"name"}]," and ",["$","code",null,{"children":"dataUrl"}],". This field is a Zyro extension to Chat Completions."]}]
+25:["$","p",null,{"children":["Some ChatGPT downloads are available only through a control inside the conversation. If Zyro can see a file but cannot retrieve it, ",["$","code",null,{"children":"attachment_errors"}]," lists the problem. Keep the text reply, show the warning, and let the user open the ChatGPT tab to retrieve the file. Save returned files promptly. The relay keeps files for up to 15 minutes, across the four most recent replies with files, and clears them on restart."]}]
+26:["$","p",null,{"children":"For a website, decode the data URL into a Blob and offer a named download, or render validated image types in a preview. Revoke any object URL when it is no longer in use. Treat filenames and reply text as untrusted user content."}]
+29:["$","dt",null,{"children":"HTTP 409 · Busy or idempotency conflict"}]
+2a:["$","dd",null,{"children":"Wait for an active request to finish. An idempotency key can only be reused with the same prompt, files, and chat mode."}]
+2b:["$","dt",null,{"children":"HTTP 503 · Relay or extension unavailable"}]
+2c:["$","dd",null,{"children":"Check the browser extension and ChatGPT tab. Reload the extension after updating to send files."}]
+2d:["$","dt",null,{"children":"HTTP 504, or a network interruption"}]
+2e:["$","dd",null,{"children":["If the error code is ",["$","code",null,{"children":"submission_unknown"}]," or the connection dropped after sending, inspect the ChatGPT conversation before trying again. Reuse the same ",["$","code",null,{"children":"Idempotency-Key"}]," and request body to check the existing operation."]}]
+12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+16:[["$","title","0",{"children":"Docs · Zyro Local"}],["$","meta","1",{"name":"description","content":"Install Zyro and connect your project to the local ChatGPT API."}]]
+20:null

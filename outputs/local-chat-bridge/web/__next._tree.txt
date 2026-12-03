@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/38x30hvq_3h--.css","style"]
+:HL["/assets/zyro-wordmark.webp","image"]
+:HL["/assets/openai-blossom.svg","image"]
+:HL["/assets/zyro-terminal-skater.webp","image",{"fetchPriority":"high"}]
+:HL["/assets/zyro-rocket.svg","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"PA0VW44jcEGzYdRua0v5D","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

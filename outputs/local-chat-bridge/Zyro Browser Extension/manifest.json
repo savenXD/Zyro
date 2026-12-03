@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Zyro Local",
+  "version": "1.5.0",
+  "description": "Connect your local Zyro API to your ChatGPT tab.",
+  "minimum_chrome_version": "120",
+  "permissions": ["alarms", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*", "https://chatgpt.com/*", "https://*.oaiusercontent.com/*"],
+  "background": { "service_worker": "worker.js" },
+  "icons": { "16": "zyro-icon-16.png", "32": "zyro-icon-32.png", "64": "zyro-icon.png" },
+  "action": {
+    "default_title": "Zyro Local",
+    "default_icon": { "16": "zyro-icon-16.png", "32": "zyro-icon-32.png" },
+    "default_popup": "popup.html"
+  }
+}

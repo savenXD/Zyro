@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/38x30hvq_3h--.css","style"]
+:HL["/_next/static/chunks/1rsoj21g3-_wj.css","style"]
+:HL["/assets/zyro-wordmark.webp","image"]
+:HL["/assets/chrome-logo.png","image"]
+:HL["/assets/edge-logo.png","image"]
+:HL["/assets/brave-logo.png","image"]
+:HL["/assets/zyro-extension-icon.png","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"setup","h":96,"c":"$Q2"}]]
+0:{"b":"PA0VW44jcEGzYdRua0v5D","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

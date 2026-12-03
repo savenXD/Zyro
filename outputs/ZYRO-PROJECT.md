@@ -1,0 +1,44 @@
+# Zyro Local development guide
+
+Zyro is a loopback HTTP relay paired with a Chromium extension. A client sends a request to the relay, the extension submits it in the selected ChatGPT tab, and the relay returns the reply.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `outputs/local-chat-bridge/server.mjs` | Node.js relay, API routes, and static site serving |
+| `outputs/local-chat-bridge/Zyro Browser Extension/` | Extension popup, background worker, and ChatGPT tab integration |
+| `outputs/local-chat-bridge/frontend/` | Frontend source and assets |
+| `outputs/local-chat-bridge/web/` | Built static site, checked in so the relay runs immediately after cloning |
+| `outputs/local-chat-bridge/download.mjs` | Shared ZIP builder used by the relay and packaging script |
+| `work/check-zyro-api.mjs`, `work/check-zyro-hero-fold.mjs` | API and browser regression checks |
+| `docs/screenshots/` | Live app screenshots for the GitHub README |
+
+## Build and run
+
+From the repository root, using Node.js 22 or newer:
+
+```sh
+npm ci --prefix outputs/local-chat-bridge/frontend
+npm run build --prefix outputs/local-chat-bridge/frontend
+node outputs/local-chat-bridge/server.mjs
+```
+
+The build refreshes `outputs/local-chat-bridge/web/`. Restart a running relay after rebuilding so it loads the new site and download. The homepage, setup, playground, and API docs are served at `http://127.0.0.1:8765/`.
+
+In the original design workspace, `work/zyro-next/` is a separate local working copy and exports to `work/web/`. Keep its changed frontend source files in sync with `outputs/local-chat-bridge/frontend/`. If the relay runs from a separately extracted distribution, sync the installed files and verify that instance independently.
+
+## Package and verify
+
+```sh
+node scripts/package.mjs
+node work/check-zyro-api.mjs
+
+npm ci --prefix work/site-qa
+npx --prefix work/site-qa playwright-core install chromium
+node work/check-zyro-hero-fold.mjs
+```
+
+The packaging script writes `outputs/zyro-local.zip`. The browser check requires the `unzip` command, extracts the ZIP to a temporary folder, and exercises navigation, downloads, and a mock playground exchange. Set `ZYRO_CHROMIUM_EXECUTABLE` to use an existing Chromium installation. The API check uses a simulated extension worker and a separate local port. The API and browser checks can run without signing in to ChatGPT.
+
+See the [user and API guide](local-chat-bridge/README.md) for configuration and examples.
