@@ -7,7 +7,9 @@ node_modules/
 .DS_Store
 .zyro-recovery.json*
 .web-export-*
-/outputs/*.zip
+/outputs/*
+!/outputs/ZYRO-PROJECT.md
+!/outputs/local-chat-bridge/
 /outputs/local-chat-bridge/frontend/out/
 /work/*
 !/work/check-zyro-api.mjs
