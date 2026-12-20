@@ -8,6 +8,11 @@ const actionIcons = {
 let polling = false;
 let reconnectTimer;
 let attachmentJob;
+const browserIdentity = (async () => {
+  if (navigator.userAgent.includes('Edg/')) return 'edge';
+  if (typeof navigator.brave?.isBrave === 'function' && await navigator.brave.isBrave().catch(() => false)) return 'brave';
+  return 'chrome';
+})();
 
 function isChatGPT(url) {
   return typeof url === 'string' && url.startsWith(chatHome);
@@ -17,6 +22,8 @@ async function request(path, body, signal, tab) {
   const headers = { 'X-Local-Chat-Bridge': '1' };
   if (path === '/worker/next') {
     headers['X-Zyro-Worker-New-Chat'] = '1';
+    headers['X-Zyro-Worker-Browser'] = await browserIdentity;
+    headers['X-Zyro-Worker-Background'] = '1';
     headers['X-Zyro-Worker-Has-Tab'] = tab ? '1' : '0';
     headers['X-Zyro-Worker-Guarded'] = '1';
     headers['X-Zyro-Worker-Attachments'] = '1';
@@ -95,8 +102,8 @@ async function waitForChatTab(tabId, fresh = false) {
   throw new Error(detail ?? 'The ChatGPT message box did not become available. Check that you are signed in and the tab is awake.');
 }
 
-async function openChatTab(windowId, oneOff = false) {
-  const tab = await chrome.tabs.create({ url: chatHome, active: true, windowId });
+async function openChatTab(windowId, oneOff = false, background = false) {
+  const tab = await chrome.tabs.create({ url: chatHome, active: !background, windowId });
   if (oneOff) await chrome.storage.session.set({ [oneOffKey(tab.id)]: true });
   return waitForChatTab(tab.id, true);
 }
@@ -175,12 +182,22 @@ async function poll() {
         await indicate(tab.id, health?.ready === true, title).catch(() => {});
       }
       const job = await request('/worker/next', undefined, undefined, health);
+      if (job.openChat) {
+        if (!tab) {
+          const opened = await chrome.tabs.create({ url: chatHome, active: !job.background });
+          await chrome.storage.session.set({ autoTabId: opened.id });
+        } else if (!job.background) {
+          await chrome.tabs.update(tab.id, { active: true });
+          await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
+        }
+        continue;
+      }
       if (!job.id) continue;
       try {
         let target = await findDefaultTab();
         const fresh = job.newChat === true || !target;
         if (fresh) {
-          target = await openChatTab(target?.windowId, job.newChat === true);
+          target = await openChatTab(target?.windowId, job.newChat === true, job.background === true);
           if (!job.newChat) await chrome.storage.session.set({ autoTabId: target.id });
         } else {
           await waitForChatTab(target.id);

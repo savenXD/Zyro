@@ -1,12 +1,11 @@
-import { ArrowDown, ArrowUpRight, CircleCheck, FolderOpen, FolderUp, ToggleRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FolderOpen, MonitorPlay, Puzzle } from 'lucide-react';
 import { CopyButton, Reveal } from '../interactions';
-import { completionUrl, localOrigin } from '../local-api';
 import { Download, SiteFrame } from '../site-frame';
 import './setup.css';
 
 export const metadata = {
   title: 'Set up Zyro Local',
-  description: 'Download Zyro, install the browser extension, and copy your API URL.',
+  description: 'Download the Zyro desktop control panel and follow the guided setup.',
 };
 
 const browsers = [
@@ -14,103 +13,66 @@ const browsers = [
   { name: 'Microsoft Edge', logo: 'edge', address: 'edge://extensions/' },
   { name: 'Brave', logo: 'brave', address: 'brave://extensions/' },
 ];
+const steps = [
+  { icon: FolderOpen, title: 'Download & extract', description: 'Choose your operating system and unzip the Zyro Local folder.' },
+  { icon: MonitorPlay, title: 'Open Start Zyro', description: 'Launch the app and click Set up Zyro. Choose the browser you use for ChatGPT.' },
+  { icon: Puzzle, title: 'Connect once', description: 'Follow the guided extension setup, sign in to ChatGPT and choose your preferences.' },
+];
 
 export default function SetupPage() {
   return <SiteFrame current="/setup/">
     <div className="setup-flow">
       <div className="page-shell">
-        <Reveal className="setup-hero">
-          <div>
-            <h1>Get your<br /><em>Zyro API.</em></h1>
-            <p>One-time setup on your computer. Download, start Zyro, then connect your browser.</p>
-            <a href="#download-zyro" className="setup-start">Start setup <ArrowDown size={17} aria-hidden /></a>
-          </div>
-          <div className="setup-art" aria-hidden="true">
-            <div className="setup-art-back" />
-            <div className="setup-art-middle" />
-            <div className="setup-art-window"><span>{'{ }'}</span></div>
-          </div>
-        </Reveal>
-
-        <ol className="setup-steps" role="list">
-          <Reveal as="li" className="setup-step setup-download" id="download-zyro">
-            <h2><span className="setup-number" aria-hidden="true">01</span> Download the ZIP</h2>
-            <p>Choose Windows, macOS or Linux. Extract the ZIP and open the Zyro Local folder.</p>
-            <Download className="setup-download-button">Download Zyro Local</Download>
+        <section className="setup-hero" aria-labelledby="setup-title">
+          <Reveal className="setup-intro">
+            <h1 id="setup-title">Get your<br />Zyro API.</h1>
+            <p>One download. A guided setup. Your local ChatGPT API, ready to use from a small desktop window.</p>
+            <Download className="setup-primary-download">Download Zyro Local</Download>
+            <div className="setup-requirements"><span>Windows · macOS · Linux</span><span>Requires <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js 22+</a></span></div>
           </Reveal>
-
-          <Reveal as="li" className="setup-step setup-extract">
-            <h2><span className="setup-number" aria-hidden="true">02</span> Start Zyro</h2>
-            <p>Open <strong>Start Zyro</strong> in the extracted folder. Zyro opens a small control panel with API Start and Stop buttons.</p>
-            <ul className="setup-launchers">
-              <li><strong>Windows</strong><code>Start Zyro.cmd</code></li>
-              <li><strong>macOS</strong><code>Start Zyro.command</code></li>
-              <li><strong>Linux</strong><code>sh "Start Zyro.sh"</code></li>
-            </ul>
-            <p className="setup-requirement">If the launcher does not open, run this in a terminal inside the extracted Zyro Local folder.</p>
-            <div className="setup-command">
-              <code>node "Zyro Runtime/desktop.mjs"</code>
-              <CopyButton value={'node "Zyro Runtime/desktop.mjs"'} label="relay command" />
-            </div>
-            <p className="setup-requirement">Install <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js 22 or newer <ArrowUpRight size={14} aria-hidden /></a> if you don’t have it. No package installation needed.</p>
+          <Reveal className="setup-preview" delay={.1}>
+            <div className="setup-window-bar" aria-hidden="true"><span><i /><i /><i /></span><span>Zyro Local</span><span /></div>
+            <img src="/assets/zyro-app-preview.webp" alt="Zyro's desktop dashboard with the API status, usage chart, and integration prompt." width="780" height="540" />
           </Reveal>
+        </section>
 
-          <Reveal as="li" className="setup-step setup-browsers" id="install-extension">
-            <h2><span className="setup-number" aria-hidden="true">03</span> Open Manage Extensions</h2>
-            <p>Choose your browser in the Zyro control panel. Click Extensions, or copy its address and paste it into a new tab.</p>
-            <ul className="setup-browser-list" role="list">
-              {browsers.map(({ name, logo, address }) => <li className="setup-browser" key={logo}>
-                <img src={`/assets/${logo}-logo.png`} alt="" width="36" height="36" />
-                <div>
-                  <h3>{name}</h3>
-                  <code>{address}</code>
-                </div>
-                <CopyButton value={address} label={`${name} extensions address`} iconOnly />
-              </li>)}
-            </ul>
-          </Reveal>
+        <section className="setup-guide" aria-labelledby="guide-title">
+          <div className="setup-guide-intro"><h2 id="guide-title">Three simple steps.</h2><a href="#setup-help" className="setup-help-link">Need help? <ArrowDown size={15} aria-hidden /></a></div>
+          <ol className="setup-steps" role="list">
+            {steps.map(({ icon: Icon, title, description }, index) => <Reveal as="li" key={title} delay={index * .055} className="setup-step">
+              <div className="setup-step-top"><Icon size={29} strokeWidth={1.65} aria-hidden /><span>{String(index+1).padStart(2,'0')}</span></div>
+              <h3>{title}</h3><p>{description}</p>
+            </Reveal>)}
+          </ol>
+        </section>
 
-          <Reveal as="li" className="setup-step setup-install">
+        <section className="setup-final" aria-label="Returning users">
+          <div><h2>Already set up?</h2><p>Open Zyro from your application menu, start the API when needed, and copy the integration prompt.</p></div>
+          <a className="setup-open" href="http://127.0.0.1:8766/">Open Zyro Local <ArrowUpRight size={16} aria-hidden /></a>
+        </section>
+        <details className="setup-help" id="setup-help">
+          <summary>Manual setup & troubleshooting <ArrowDown size={17} aria-hidden /></summary>
+          <div className="setup-help-body">
             <div>
-              <h2><span className="setup-number" aria-hidden="true">04</span> Load the extension</h2>
-              <p>In Manage Extensions, follow these steps once for the browser profile where you use ChatGPT.</p>
+              <h3>Open the app manually</h3>
+              <p>Double-click Start Zyro on Windows or macOS. On Linux, open a terminal in the extracted folder and run <code>sh "Start Zyro.sh"</code>.</p>
+              <p>If the launcher cannot open, run:</p>
+              <div className="setup-command"><code>node "Zyro Runtime/desktop.mjs"</code><CopyButton value={'node "Zyro Runtime/desktop.mjs"'} label="relay command" /></div>
             </div>
-            <ol className="setup-install-list" role="list">
-              <li><ToggleRight size={23} aria-hidden /><span>Turn on <strong>Developer mode</strong></span></li>
-              <li><FolderUp size={23} aria-hidden /><span>Click <strong>Load unpacked</strong></span></li>
-              <li>
-                <FolderOpen size={23} aria-hidden />
-                <span>Choose <strong>Load this folder in Extensions</strong><small>Inside the extracted Zyro Local folder</small></span>
-              </li>
-            </ol>
-          </Reveal>
-
-          <Reveal as="li" className="setup-step setup-finish">
             <div>
-              <h2><span className="setup-number" aria-hidden="true">05</span> Connect and test</h2>
-              <p>Sign in to <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <ArrowUpRight size={15} aria-hidden /></a> in the same browser. The control panel shows whether the browser extension and API are connected. Send a test message in the local playground.</p>
-              <a className="setup-download-button" href="http://127.0.0.1:8766/">Open Zyro control panel <ArrowUpRight size={16} aria-hidden /></a>
-              <a className="setup-download-button" href={localOrigin + "/playground/"}>Open local playground <ArrowUpRight size={16} aria-hidden /></a>
-              <p className="setup-requirement">Create an app shortcut in the control panel. Closing a browser tab or the panel leaves the API running. After a computer restart, open Zyro Local again.</p>
-              <a className="setup-docs" href="/docs/#api-settings">See API examples <ArrowUpRight size={16} aria-hidden /></a>
+              <h3>Load the browser extension</h3>
+              <p>Enable Developer mode, select Load unpacked, and choose <strong>Load this folder in Extensions</strong> inside Zyro Local.</p>
+              <ul className="setup-browser-list" role="list">
+                {browsers.map(({ name, logo, address }) => <li className="setup-browser" key={logo}>
+                  <img src={`/assets/${logo}-logo.png`} width="25" height="25" alt="" />
+                  <div><strong>{name}</strong><code>{address}</code></div>
+                  <CopyButton value={address} label={`${name} extensions address`} iconOnly />
+                </li>)}
+              </ul>
             </div>
-            <div className="setup-popup-preview" role="group" aria-label="Example Zyro Local extension popup">
-              <div className="setup-popup-top">
-                <div><img src="/assets/zyro-extension-icon.png" width="32" height="32" alt="" /><strong>Zyro Local</strong></div>
-                <span>Preview</span>
-              </div>
-              <div className="setup-popup-status">
-                <CircleCheck size={19} aria-hidden />
-                <div><strong>ChatGPT connected</strong><span>Your local API is ready to use.</span></div>
-              </div>
-              <div className="setup-popup-endpoint">
-                <div className="setup-endpoint-title"><strong>Your local API</strong><span>POST</span></div>
-                <code>{completionUrl}</code>
-                <CopyButton value={completionUrl} label="API URL" buttonText="Copy API URL" />
-              </div>
-            </div>
-          </Reveal>
-        </ol>
+            <div className="setup-lifecycle"><h3>Using Zyro every day</h3><p>Closing the control window or a ChatGPT tab keeps the API running. Open Zyro again after restarting your computer. Use Stop API when you’re finished.</p><a href="/docs/">API documentation <ArrowUpRight size={15} aria-hidden /></a></div>
+          </div>
+        </details>
       </div>
     </div>
   </SiteFrame>;

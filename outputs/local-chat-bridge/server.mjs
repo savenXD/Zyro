@@ -62,6 +62,20 @@ const submissionLease = 75_000;
 const unknownSubmission = 'ChatGPT may have received this prompt. Check the conversation before sending it again.';
 let activeJob;
 const activity = new Map();
+const activityBuckets = new Map();
+const activityInterval = 5 * 60_000;
+let backgroundTabs = false;
+let preferredBrowser = 'auto';
+let openChatRequested = false;
+let lastWorkerBrowser;
+const workerSeenByBrowser = new Map();
+function activitySeries() {
+  const latest = Math.floor(Date.now() / activityInterval) * activityInterval;
+  return Array.from({ length: 12 }, (_, index) => {
+    const timestamp = latest - (11 - index) * activityInterval;
+    return { timestamp, fulfilled: activityBuckets.get(timestamp) ?? 0 };
+  });
+}
 let accepted = 0;
 let fulfilled = 0;
 let failed = 0;
@@ -75,7 +89,12 @@ function recordActivity(job, state) {
   if (previous === 'uncertain') uncertain--;
   job.activityState = state;
   if (state === 'queued') accepted++;
-  else if (state === 'done') fulfilled++;
+  else if (state === 'done') {
+    fulfilled++;
+    const timestamp = Math.floor(Date.now() / activityInterval) * activityInterval;
+    activityBuckets.set(timestamp, (activityBuckets.get(timestamp) ?? 0) + 1);
+    for (const [time] of activityBuckets) if (time < timestamp - 11 * activityInterval) activityBuckets.delete(time);
+  }
   else if (state === 'uncertain') uncertain++;
   else if (state === 'error') failed++;
   activity.set(job.id, { id: job.id, state, created: job.created, updated: Date.now() });
@@ -201,6 +220,10 @@ function expire() {
   for (const id of stale) jobs.delete(id);
 }
 
+function matchesPreferredBrowser(worker) {
+  return preferredBrowser === 'auto' || !worker.browser || worker.browser === preferredBrowser;
+}
+
 function enqueue(prompt, { newChat = false, idempotencyKey, requestId, inputFiles = [] } = {}) {
   if (!prompt || prompt.length > 16_000) return { status: 400, error: 'Enter up to 16,000 characters.' };
   const recoverable = Boolean(idempotencyKey || requestId);
@@ -213,8 +236,11 @@ function enqueue(prompt, { newChat = false, idempotencyKey, requestId, inputFile
     return { job: existing };
   }
   if (activeJob) return { status: 409, error: 'A prompt is already in progress.' };
-  if (!workers.size && Date.now() - workerSeen >= 24_000) {
-    return { status: 503, error: 'Open Chrome with the Zyro Local extension enabled. Zyro can open a ChatGPT tab for you.' };
+  const selectedWorkers = [...workers.values()].filter(matchesPreferredBrowser);
+  const selectedSeen = preferredBrowser === 'auto' ? workerSeen
+    : Math.max(workerSeenByBrowser.get(preferredBrowser) ?? 0, workerSeenByBrowser.get('legacy') ?? 0);
+  if (!selectedWorkers.length && Date.now() - selectedSeen >= 24_000) {
+    return { status: 503, error: 'Open your selected browser with the Zyro Local extension enabled. Zyro can open a ChatGPT tab for you.' };
   }
   if (newChat && Date.now() - newChatWorkerSeen >= 24_000) {
     return { status: 503, error: 'Update and reload the Zyro Local extension, then connect a ChatGPT tab to use fresh chats.' };
@@ -238,7 +264,7 @@ setInterval(() => {
 
 function deliver() {
   if (activeJob?.state !== 'queued') return;
-  const eligible = [...workers].filter(([, worker]) =>
+  const eligible = [...workers].filter(([, worker]) => matchesPreferredBrowser(worker) &&
     (!activeJob.newChat || worker.supportsNewChat) && (!activeJob.inputFiles.length || worker.supportsAttachments));
   const selected = eligible.find(([, worker]) => worker.hasTab) ?? eligible[0];
   if (!selected) return;
@@ -256,7 +282,7 @@ function deliver() {
   }
   workers.delete(res);
   Object.assign(activeJob, dispatched);
-  send(res, 200, { id, prompt, attachments: inputFiles.length ? inputFiles : undefined, newChat: newChat || undefined, guarded: worker.guarded || undefined });
+  send(res, 200, { id, prompt, attachments: inputFiles.length ? inputFiles : undefined, newChat: newChat || undefined, guarded: worker.guarded || undefined, background: backgroundTabs || undefined });
 }
 
 async function json(req, limit = 2_000_000) {
@@ -444,11 +470,34 @@ async function handleRequest(req, res) {
     return send(res, 200, {
       product: 'zyro-local-relay', startedAt, accepted, fulfilled, failed, uncertain,
       active: Boolean(activeJob),
-      recent: [...activity.values()].sort((a, b) => b.updated - a.updated),
+      recent: [...activity.values()].sort((a, b) => b.updated - a.updated), activity: activitySeries(),
+      browser: [...workers.values()].find(worker => worker.browser === preferredBrowser)?.browser ?? lastWorkerBrowser,
       connected: workers.size > 0 || Date.now() - workerSeen < 24_000,
       hasChatTab: workers.size > 0 ? [...workers.values()].some((worker) => worker.hasTab) : lastWorkerHadTab,
       tabStatus: workers.size ? [...workers.values()].find((worker) => worker.hasTab)?.tabStatus : lastTabStatus,
     });
+  }
+  if (req.method === 'POST' && path === '/api/desktop-preferences') {
+    const body = await json(req).catch(() => null);
+    if (!body || typeof body.background !== 'boolean' || !['auto','chrome','edge','brave'].includes(body.browser)) {
+      return send(res, 400, { error: 'Invalid browser preferences.' });
+    }
+    backgroundTabs = body.background;
+    if (!backgroundTabs) openChatRequested = false;
+    preferredBrowser = body.browser;
+    return send(res, 200, { updated: true });
+  }
+  if (req.method === 'POST' && path === '/api/desktop-open-chat') {
+    openChatRequested = true;
+    const selected = [...workers].find(([, worker]) => worker.backgroundSupport &&
+      (preferredBrowser === 'auto' || worker.browser === preferredBrowser));
+    if (selected && !activeJob) {
+      const [response] = selected;
+      workers.delete(response);
+      openChatRequested = false;
+      send(response, 200, { openChat: true, background: backgroundTabs });
+    }
+    return send(res, 200, { queued: true });
   }
   if (req.method === 'POST' && path === '/api/desktop-stop') {
     if (activeJob) return send(res, 409, { error: 'A request is in progress. Wait for it to finish before stopping.' });
@@ -507,11 +556,21 @@ async function handleRequest(req, res) {
     const supportsAttachments = guarded && req.headers['x-zyro-worker-attachments'] === '1';
     const reported = req.headers['x-zyro-worker-tab-status'];
     const tabStatus = hasTab && typeof reported === 'string' && /^[a-z_]{1,24}$/.test(reported) ? reported : undefined;
+    const workerBrowser = ['chrome','edge','brave'].includes(req.headers['x-zyro-worker-browser'])
+      ? req.headers['x-zyro-worker-browser'] : undefined;
+    const backgroundSupport = req.headers['x-zyro-worker-background'] === '1';
+    lastWorkerBrowser = workerBrowser;
+    workerSeenByBrowser.set(workerBrowser ?? 'legacy', workerSeen);
     lastWorkerHadTab = hasTab;
     lastTabStatus = tabStatus;
     if (supportsNewChat) newChatWorkerSeen = workerSeen;
     if (supportsAttachments) attachmentWorkerSeen = workerSeen;
-    workers.set(res, { supportsNewChat, hasTab, tabStatus, guarded, supportsAttachments });
+    workers.set(res, { supportsNewChat, hasTab, tabStatus, guarded, supportsAttachments, browser: workerBrowser, backgroundSupport });
+    if (openChatRequested && backgroundSupport && !activeJob && (preferredBrowser === 'auto' || workerBrowser === preferredBrowser)) {
+      openChatRequested = false;
+      workers.delete(res);
+      return send(res, 200, { openChat: true, background: backgroundTabs });
+    }
     const timeout = setTimeout(() => {
       workers.delete(res);
       send(res, 200, {});

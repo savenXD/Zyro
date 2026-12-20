@@ -10,46 +10,109 @@
 </head>
 <body>
 <main>
-<header class="topbar">
-  <div class="brand"><img src="/icon.png" alt="" width="34" height="34"><strong>Zyro Local</strong></div>
-  <span class="status-pill" id="status" role="status">Checking…</span>
-</header>
-<div class="overview">
-  <section class="panel api">
-    <div class="panel-heading"><h1>Local API</h1><span id="signal" class="signal"></span></div>
-    <p id="description" class="description">Checking connection.</p>
-    <div class="endpoint"><code>http://127.0.0.1:8765/v1</code><button id="copy" class="copy" type="button">Copy</button></div>
-    <div class="power">
-      <button id="start" class="primary" type="button" disabled><span aria-hidden="true">▶</span> Start API</button>
-      <button id="stop" class="primary" type="button" disabled hidden><span aria-hidden="true">■</span> Stop API</button>
+  <header class="topbar">
+    <div class="brand"><img src="/wordmark.webp" alt="Zyro Local" width="106" height="35"></div>
+    <nav id="navigation" hidden aria-label="App"><button id="nav-home" class="nav-button">Home</button><button id="nav-docs" class="nav-button">Docs</button><button id="nav-settings" class="nav-button">Settings</button></nav>
+  </header>
+
+  <section id="welcome" class="welcome screen" hidden>
+    <img src="/wordmark.webp" alt="Zyro" width="190" height="62" class="welcome-icon">
+    <h1>Welcome to Zyro.</h1>
+    <p>Turn your ChatGPT session into a local API.</p>
+    <button id="begin" class="primary welcome-button">Set up Zyro <span aria-hidden="true">→</span></button>
+    <small>One-time setup · a few minutes</small>
+  </section>
+
+  <section id="wizard" class="wizard screen" hidden aria-labelledby="wizard-title">
+    <div class="wizard-top"><button id="back" class="text-button">← Back</button><div class="steps" aria-label="Setup progress"><i></i><i></i><i></i></div><small id="step-label">Step 1 of 3</small></div>
+    <div id="step-browser" class="wizard-content">
+      <h1 id="wizard-title">Choose your browser.</h1>
+      <p>Use the browser where you normally sign in to ChatGPT.</p>
+      <div id="browser-options" class="browser-options">
+        <button data-browser="chrome" type="button" class="browser-option"><img class="browser-mark" src="/chrome-logo.png" alt=""><strong>Chrome</strong><small>Google Chrome</small></button>
+        <button data-browser="edge" type="button" class="browser-option"><img class="browser-mark" src="/edge-logo.png" alt=""><strong>Edge</strong><small>Microsoft Edge</small></button>
+        <button data-browser="brave" type="button" class="browser-option"><img class="browser-mark" src="/brave-logo.png" alt=""><strong>Brave</strong><small>Brave Browser</small></button>
+      </div>
+      <button id="choose-browser" class="primary continue" disabled>Continue <span aria-hidden="true">→</span></button>
+    </div>
+    <div id="step-extension" class="wizard-content" hidden>
+      <h1>Connect your browser.</h1>
+      <p>The extension is already included with Zyro. Add it once.</p>
+      <div class="install-grid">
+        <div class="install-instructions"><ol>
+          <li><b>Open Extensions.</b></li>
+          <li>Turn on <b>Developer mode.</b></li>
+          <li>Click <b>Load unpacked</b> and paste the folder path.</li>
+        </ol><div class="inline-actions"><button id="open-extensions" class="primary">Open Extensions ↗</button><button id="copy-folder" class="secondary">Copy folder path</button></div></div>
+        <div class="install-preview" aria-label="Extension installation preview"><div class="preview-top"><b>Extensions</b><span>Developer mode <i>●</i></span></div><div class="preview-load">＋ Load unpacked</div><div class="preview-folder"><span aria-hidden="true">▰</span><b>Load this folder<br>in Extensions</b></div><button id="show-folder" class="text-button">Show folder ↗</button></div>
+      </div>
+      <div class="wizard-bottom"><span id="extension-detected" class="connection-status" role="status">Waiting for extension…</span><button id="extension-next" class="primary continue" disabled>Continue →</button></div>
+      <button id="extension-later" class="text-button later">Set up the extension later</button>
+    </div>
+    <div id="step-preferences" class="wizard-content" hidden>
+      <h1>Make Zyro yours.</h1>
+      <p>Sign in to ChatGPT once, then choose how Zyro should open it.</p>
+      <div class="preference-list">
+        <div class="preference"><div><b>ChatGPT account</b><small>Open ChatGPT and sign in.</small></div><button id="sign-in" class="secondary">Open ChatGPT ↗</button></div>
+        <label class="preference" for="setup-background"><div><b>Open chats in the background</b><small>Keep new ChatGPT tabs inactive when possible.</small></div><input id="setup-background" type="checkbox" class="toggle"></label>
+        <div class="preference"><div><b>App shortcut</b><small>Find Zyro in your applications and pin it from there.</small></div><div class="inline-actions"><button id="setup-shortcut" class="secondary">Create shortcut</button><button id="setup-pin" class="text-button">Pin to taskbar</button></div></div>
+      </div>
+      <button id="finish-setup" class="primary continue">Finish setup →</button>
     </div>
   </section>
-  <section class="panel browser">
-    <div class="panel-heading"><h2>Browser</h2><span id="connection" class="connection">Offline</span></div>
-    <label class="sr-only" for="browser">Choose browser</label>
-    <select id="browser"><option value="auto">Automatic</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="brave">Brave</option></select>
-    <p id="connection-detail" class="description">Start the API to check your extension.</p>
-    <div class="browser-actions">
-      <button id="chatgpt" class="secondary">Open ChatGPT <span aria-hidden="true">↗</span></button>
-      <button id="extensions" class="text-button">Extensions <span aria-hidden="true">↗</span></button>
+
+  <section id="dashboard" class="dashboard screen" hidden aria-label="Home">
+    <div class="api-hero">
+      <div class="power-orbit" id="power-orbit" aria-hidden="true">
+        <svg viewBox="0 0 90 90" width="90" height="90"><circle class="power-outer" cx="45" cy="45" r="40"/><circle class="power-inner" cx="45" cy="45" r="32"/><path class="power-symbol" d="M45 26v17m-9-11a17 17 0 1 0 18 0" fill="none" stroke-linecap="round" stroke-width="4"/></svg>
+      </div>
+      <h1 id="status" role="status">Checking…</h1>
+      <p id="description">Your local API</p>
+      <div class="power-actions"><button id="start" class="primary power-button" disabled>Start API</button><button id="stop" class="secondary power-button" disabled hidden>Stop API</button></div>
+    </div>
+    <div class="dashboard-grid">
+      <section class="panel usage" aria-labelledby="usage-title">
+        <div class="panel-heading"><h2 id="usage-title">Usage</h2><small>Current session</small></div>
+        <div class="usage-value"><strong id="fulfilled">0</strong><span>fulfilled</span></div>
+        <svg id="usage-chart" viewBox="0 0 300 68" preserveAspectRatio="none" role="img" aria-label="Fulfilled requests over the last hour"><path class="chart-grid" d="M0 17H300 M0 34H300 M0 51H300" fill="none" stroke-dasharray="3 4"/><path id="chart-area"></path><path id="chart-line" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+        <div class="usage-meta"><span><b id="accepted">0</b> accepted</span><span><b id="failed">0</b> failed</span><span id="active" title="Graph shows the last hour">No activity yet</span></div>
+      </section>
+      <section class="panel integration" aria-labelledby="integration-title">
+        <div class="panel-heading"><h2 id="integration-title">Connect your AI</h2></div>
+        <p>Give your coding assistant the instructions to use Zyro’s OpenAI-compatible API.</p>
+        <button id="copy-prompt" class="primary"><span aria-hidden="true">▢</span> Copy integration prompt</button>
+        <button id="dashboard-docs" class="text-button">View API documentation ↗</button>
+      </section>
+    </div>
+    <footer><span id="connection" class="connection-status">Browser disconnected</span><span id="connection-detail">Closing this window keeps the API running.</span></footer>
+  </section>
+
+  <section id="docs" class="detail screen" hidden aria-labelledby="docs-title">
+    <button class="text-button back-home">← Home</button>
+    <h1 id="docs-title">API documentation</h1>
+    <p>Use Zyro with any OpenAI-compatible client on this computer.</p>
+    <div class="doc-values">
+      <div><span>Base URL</span><code>http://127.0.0.1:8765/v1</code><button data-copy="http://127.0.0.1:8765/v1" class="secondary">Copy</button></div>
+      <div><span>Model</span><code>zyro-local</code><button data-copy="zyro-local" class="secondary">Copy</button></div>
+      <div><span>API key</span><code>zyro-local</code><button data-copy="zyro-local" class="secondary">Copy</button></div>
+      <div><span>Endpoint</span><code>POST /v1/chat/completions</code><button data-copy="http://127.0.0.1:8765/v1/chat/completions" class="secondary">Copy</button></div>
+    </div>
+    <p class="doc-note">The API key is an optional placeholder. Set streaming to false.</p>
+    <button id="playground" class="primary continue">Open Playground ↗</button>
+  </section>
+  <section id="settings" class="detail screen" hidden aria-labelledby="settings-title">
+    <button class="text-button back-home">← Home</button>
+    <h1 id="settings-title">Settings</h1>
+    <div class="preference-list">
+      <div class="preference"><div><b>Browser</b><small id="browser-status">Chrome, Edge or Brave</small></div><select id="browser" aria-label="Choose browser"><option value="auto">Automatic</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="brave">Brave</option></select></div>
+      <label class="preference" for="background"><div><b>Open chats in the background</b><small>New ChatGPT tabs remain inactive.</small></div><input id="background" type="checkbox" class="toggle"></label>
+      <div class="preference"><div><b>Browser extension</b><small id="settings-extension">Check or reload the extension.</small></div><button id="settings-extensions" class="secondary">Extensions ↗</button></div>
+      <div class="preference"><div><b>App shortcut</b><small>Search for Zyro Local and pin it to your taskbar.</small></div><div class="inline-actions"><button id="shortcut" class="secondary">Create shortcut</button><button id="pin" class="text-button">Pin to taskbar</button></div></div>
+      <div class="preference"><div><b>Setup guide</b><small>Connect another browser or review setup.</small></div><button id="reset-setup" class="secondary">Run setup</button></div>
     </div>
   </section>
-</div>
-<section class="panel activity">
-  <div class="panel-heading"><h2>Requests</h2><small>Current session</small></div>
-  <div class="metrics">
-    <div><span>Accepted</span><strong id="accepted">0</strong></div>
-    <div><span>Fulfilled</span><strong id="fulfilled">0</strong></div>
-    <div><span>Failed</span><strong id="failed">0</strong></div>
-  </div>
-  <div class="activity-heading"><span>Activity</span><span id="active" role="status">No requests yet</span></div>
-  <ul id="recent" aria-label="Recent requests"></ul>
-</section>
-<div class="utility">
-  <details class="setup-help"><summary>Setup help</summary><ol><li>Choose your browser and click Extensions.</li><li>Enable Developer mode and choose Load unpacked.</li><li>Select <strong>Load this folder in Extensions</strong> inside Zyro Local.</li><li>Open ChatGPT and sign in in the same browser.</li></ol></details>
-  <div class="links"><button id="shortcut" class="text-button">Create app shortcut</button><button id="playground" class="text-button">Playground ↗</button></div>
-</div>
-<p id="notice" aria-live="polite"></p>
-<footer>Closing this window keeps the API running.</footer>
+  <dialog id="pin-dialog"><h2>Pin Zyro Local</h2><p id="pin-instructions"></p><button id="close-pin" class="primary">Done</button></dialog>
+  <p id="notice" aria-live="polite" role="status"></p>
 </main>
-</body></html>
+</body>
+</html>

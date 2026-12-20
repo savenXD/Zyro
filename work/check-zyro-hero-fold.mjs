@@ -69,7 +69,8 @@ try {
   await hero.getByRole('link', { name: 'Steal API' }).click();
   await page.waitForURL('**/setup/');
   await page.getByRole('heading', { name: 'Get your Zyro API.' }).waitFor();
-  assert.equal(await page.locator('.setup-steps > li').count(), 5);
+  assert.equal(await page.locator('.setup-steps > li').count(), 3);
+  await page.getByText('Manual setup & troubleshooting',{exact:true}).click();
   for (const [name, address] of [['Google Chrome', 'chrome'], ['Microsoft Edge', 'edge'], ['Brave', 'brave']]) {
     const copyAddress = page.getByRole('button', { name: `Copy ${name} extensions address` });
     assert.equal(await copyAddress.locator('svg').count(), 1);
@@ -79,9 +80,6 @@ try {
   }
   await page.getByRole('button', { name: 'Copy relay command' }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'node "Zyro Runtime/desktop.mjs"');
-  const popup = page.getByRole('group', { name: 'Example Zyro Local extension popup' });
-  await popup.getByRole('button', { name: /Copy API URL/ }).click();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await popup.locator('code').textContent());
   const setupDownloadEvent = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download Zyro Local' }).click();
   await page.getByRole('dialog').getByRole('link', { name: /Linux/ }).click();

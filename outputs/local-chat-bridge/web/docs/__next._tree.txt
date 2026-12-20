@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/35a2wu6oooths.css","style"]
+:HL["/_next/static/chunks/0yxo1xsvvhcf2.css","style"]
 :HL["/_next/static/chunks/00wa57od6kby3.css","style"]
 :HL["/assets/zyro-wordmark.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"docs","h":96,"c":"$Q2"}]]
-0:{"b":"G6HWe4UoJU1jur1gjCKO9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"DUJ7nsjhGub6Ir8Il_B4G","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

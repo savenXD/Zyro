@@ -46,7 +46,7 @@ export async function createShortcut() {
   const escaped = value => '"' + value.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('$', '\\$').replaceAll('`', '\\`').replaceAll('%', '%%') + '"';
   await writeFile(join(folder, 'zyro-local.desktop'), [
     '[Desktop Entry]', 'Type=Application', 'Name=Zyro Local', 'Comment=Manage your local ChatGPT API',
-    'Exec=' + escaped(process.execPath) + ' ' + escaped(entry), 'Icon=' + icon, 'Terminal=false', 'Categories=Development;'
+    'Exec=' + escaped(process.execPath) + ' ' + escaped(entry), 'Icon=' + icon, 'Terminal=false', 'StartupWMClass=zyro-local', 'Categories=Development;'
   ].join('\n') + '\n', { mode: 0o755 });
   return 'Zyro Local was added to your app launcher.';
 }

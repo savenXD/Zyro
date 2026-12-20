@@ -24,7 +24,7 @@ main { display: grid; gap: 12px; padding: 16px; }
 }
 .toolbar { justify-content: space-between; gap: 8px; padding-bottom: 3px; }
 .toolbar-actions, .brand { gap: 7px; }
-.brand img { display: block; flex: none; }
+.brand img { display: block; flex: none; object-fit: contain; }
 h1, h2 { margin: 0; font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
 h1 { font-size: 24px; }
 h2 { font-size: 23px; }

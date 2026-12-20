@@ -306,8 +306,8 @@ code { font-family: var(--mono); font-size: .86em; overflow-wrap: anywhere; }
 .site-footer-shell { background: #101010; border-top: 1px solid #292929; }
 .site-footer { min-height: 94px; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; padding-block: 1.3rem; }
 .site-footer .wordmark { width: 79px; margin-right: auto; }
-.site-footer > a:not(.wordmark) { display: inline-flex; align-items: center; justify-content: space-between; gap: .35rem; color: #bcbcbc; font-size: .86rem; }
-.site-footer > a:hover { color: var(--ink); }
+.site-footer > :is(a:not(.wordmark),.footer-download) { display: inline-flex; align-items: center; justify-content: space-between; gap: .35rem; color: #bcbcbc; font-size: .86rem; }
+.site-footer > :is(a,.footer-download):hover { color: var(--ink); }
 
 @media (max-width: 760px) {
   .page-shell { padding-inline: clamp(1rem, 5vw, 1.5rem); }
@@ -335,7 +335,7 @@ code { font-family: var(--mono); font-size: .86em; overflow-wrap: anywhere; }
 }
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   .top-nav { padding-block: 12px; }
-  .top-nav a, .top-nav .steal-api, .copy-button, .site-footer a { min-height: 44px; }
+  .top-nav a, .top-nav .steal-api, .copy-button, .site-footer a, .site-footer .footer-download { min-height: 44px; }
   .nav-links a { min-width: 44px; }
   .text-link { min-height: 44px; align-items: center; }
 }
@@ -346,7 +346,7 @@ code { font-family: var(--mono); font-size: .86em; overflow-wrap: anywhere; }
     gap: .45rem .7rem;
   }
   .site-footer .wordmark { grid-column: 1 / -1; }
-  .site-footer > a:not(.wordmark) { justify-content: flex-start; }
+  .site-footer > :is(a:not(.wordmark),.footer-download) { justify-content: flex-start; }
   .get-bottom .action { width: 100%; }
 }
 @media (max-width: 380px) {
@@ -705,15 +705,15 @@ code { font-family: var(--mono); font-size: .86em; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) { .get-track { animation: none !important; } .get-track-1 { transform: translateX(-10rem); } }
 
-.download-picker { width: min(94vw, 420px); padding: 1.3rem; border: 1px solid #424638; border-radius: 1.2rem; background: #1a1c16; color: #f5f3e8; box-shadow: 0 24px 80px #0009; margin: auto; }
+.download-picker { width: min(94vw, 420px); padding: 1.3rem; border: 1px solid #424242; border-radius: 1.2rem; background: #1a1a1a; color: #f5f5f5; box-shadow: 0 24px 80px #0009; margin: auto; }
 .download-picker::backdrop { background: #090a08b3; backdrop-filter: blur(4px); }
 .download-picker-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .download-picker h2 { font: 750 1.7rem/1 "Outfit", sans-serif; }
-.download-picker p { margin-top: .4rem; font-size: .9rem; color: #bfc4b2; }
-.download-close { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: .6rem; background: #303429; }
+.download-picker p { margin-top: .4rem; font-size: .9rem; color: #bcbcbc; }
+.download-close { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: .6rem; background: #303030; }
 .download-platforms { display: grid; gap: .6rem; margin-top: 1rem; }
-.download-platforms a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border-radius: .75rem; border: 1px solid #414637; background: #25291f; transition: background .18s, transform .18s; }
-.download-platforms a:hover { background: #dafa7e; color: #151b10; transform: translateY(-1px); }
+.download-platforms a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border-radius: .75rem; border: 1px solid #414141; background: #252525; transition: background .18s, transform .18s; }
+.download-platforms a:hover { background: #f5f5f5; color: #151515; transform: translateY(-1px); }
 .download-platforms strong, .download-platforms small { display: block; }
 .download-platforms small { font-size: .75rem; opacity: .75; }
 .download-picker p.download-note { margin-top: 1rem; font-size: .8rem; }

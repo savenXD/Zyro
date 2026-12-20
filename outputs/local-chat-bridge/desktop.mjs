@@ -1,10 +1,10 @@
 import { createServer } from 'node:http';
 import { connect } from 'node:net';
 import { spawn } from 'node:child_process';
-import { openSync, closeSync } from 'node:fs';
+import { openSync, closeSync, existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { browsers, openBrowser } from './desktop/browser.mjs';
+import { browsers, openBrowser, openControlWindow, openFolder } from './desktop/browser.mjs';
 import { createShortcut } from './desktop/shortcut.mjs';
 
 const origin = 'http://127.0.0.1:8766';
@@ -14,14 +14,44 @@ const headers = { 'X-Local-Chat-Bridge': '1' };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const validBrowsers = ['auto', 'chrome', 'edge', 'brave'];
 let browser = 'auto';
+let background = true;
+let setupComplete = false;
+let shortcutCreated = false;
+const bundledExtension = new URL('../Load this folder in Extensions/', import.meta.url);
+const extensionFolder = fileURLToPath(existsSync(bundledExtension)
+  ? bundledExtension : new URL('./Zyro Browser Extension/', import.meta.url));
 try {
   const saved = JSON.parse(await readFile(settingsFile, 'utf8'));
   if (validBrowsers.includes(saved.browser)) browser = saved.browser;
+  if (typeof saved.background === 'boolean') background = saved.background;
+  setupComplete = saved.setupComplete === true;
+  shortcutCreated = saved.shortcutCreated === true;
 } catch { /* First launch. */ }
 let lastStats;
 let relayChild;
 let transition;
 let message = '';
+
+function savePreferences() {
+  return writeFile(settingsFile, JSON.stringify({ browser, background, setupComplete, shortcutCreated }), { mode: 0o600 });
+}
+
+async function applyPreferences() {
+  const response = await fetch(relay + '/api/desktop-preferences', {
+    method: 'POST', headers: { ...headers, Origin: relay, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ browser, background }), signal: AbortSignal.timeout(1500),
+  });
+  if (!response.ok) throw new Error('Reload the current Zyro relay to apply browser preferences.');
+}
+
+async function queueChat() {
+  if (background) {
+    const response = await fetch(relay + '/api/desktop-open-chat', {
+      method: 'POST', headers: { ...headers, Origin: relay }, signal: AbortSignal.timeout(1500),
+    });
+    if (!response.ok) throw new Error('Could not request a background ChatGPT tab.');
+  } else await openBrowser(browser, 'https://chatgpt.com/');
+}
 
 function portOccupied() {
   return new Promise(resolve => {
@@ -92,7 +122,10 @@ async function stopRelay() {
 async function changeRelay(action) {
   if (transition) return transition;
   message = '';
-  transition = (action === 'start' ? startRelay() : stopRelay()).finally(() => { transition = undefined; });
+  transition = (action === 'start' ? startRelay().then(async result => {
+    if (result.state === 'running') await applyPreferences();
+    return result;
+  }) : stopRelay()).finally(() => { transition = undefined; });
   return transition;
 }
 
@@ -101,7 +134,11 @@ const staticFiles = {
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/icon.png': ['icon.png', 'image/png'],
+  '/wordmark.webp': ['wordmark.webp', 'image/webp'],
   '/dm-sans-latin.woff2': ['dm-sans-latin.woff2', 'font/woff2'],
+  '/chrome-logo.png': ['chrome-logo.png', 'image/png'],
+  '/edge-logo.png': ['edge-logo.png', 'image/png'],
+  '/brave-logo.png': ['brave-logo.png', 'image/png'],
 };
 function send(res, status, value, contentType = 'application/json; charset=utf-8') {
   res.writeHead(status, {
@@ -115,7 +152,7 @@ function send(res, status, value, contentType = 'application/json; charset=utf-8
 async function status() {
   const current = await relayStatus();
   const available = browsers();
-  return { ...current, product: 'zyro-local-desktop', browser,
+  return { ...current, product: 'zyro-local-desktop', browser, background, setupComplete, shortcutCreated, extensionFolder, platform: process.platform,
     browsers: Object.keys(available).filter(id => available[id]),
     notice: message, changing: Boolean(transition),
   };
@@ -138,17 +175,34 @@ async function handle(req, res) {
   if (req.url === '/start' || req.url === '/stop') {
     const result = await changeRelay(req.url.slice(1));
     if (req.url === '/start' && result.state === 'running') {
-      try { await openBrowser(browser, 'https://chatgpt.com/'); }
+      try { await queueChat(); }
       catch (error) { message = error.message; }
     }
   } else if (req.url === '/shortcut') {
     message = await createShortcut();
+    shortcutCreated = true;
+    await savePreferences();
   } else if (req.url.startsWith('/browser/')) {
     const selected = req.url.slice('/browser/'.length);
     if (!validBrowsers.includes(selected)) return send(res, 400, { error: 'Unsupported browser.' });
     browser = selected;
-    await writeFile(settingsFile, JSON.stringify({ browser }), { mode: 0o600 });
+    await savePreferences();
+    if ((await relayStatus()).state === 'running') await applyPreferences();
     message = '';
+  } else if (req.url === '/background/on' || req.url === '/background/off') {
+    background = req.url.endsWith('/on');
+    await savePreferences();
+    if ((await relayStatus()).state === 'running') await applyPreferences();
+  } else if (req.url === '/setup/complete' || req.url === '/setup/reset') {
+    setupComplete = req.url.endsWith('/complete');
+    await savePreferences();
+    if (setupComplete && (await relayStatus()).state === 'running') {
+      await applyPreferences();
+      // The browser session should remain undisturbed in background mode.
+      if (background) await queueChat();
+    }
+  } else if (req.url === '/extension-folder') {
+    await openFolder(extensionFolder);
   } else if (req.url === '/chatgpt') {
     await openBrowser(browser, 'https://chatgpt.com/');
   } else if (req.url === '/extensions') {
@@ -168,7 +222,7 @@ const server = createServer((req, res) => {
 });
 
 async function openPanel() {
-  try { await openBrowser(browser, origin, true); }
+  try { await openControlWindow(browser, origin); }
   catch (error) { console.log(error.message + ' Open ' + origin + ' manually.'); }
 }
 
@@ -176,7 +230,10 @@ if (process.argv.includes('--manager')) {
   server.on('error', error => { console.error(error.message); process.exitCode = 1; });
   server.listen(8766, '127.0.0.1', async () => {
     if (!process.argv.includes('--no-start')) {
-      try { await changeRelay('start'); } catch (error) { message = error.message; }
+      try {
+        await changeRelay('start');
+        if (setupComplete && background) await queueChat();
+      } catch (error) { message = error.message; }
     }
   });
 } else {
