@@ -6,6 +6,7 @@ node_modules/
 *.log
 .DS_Store
 .zyro-recovery.json*
+.zyro-desktop.json
 .web-export-*
 /outputs/*
 !/outputs/ZYRO-PROJECT.md
@@ -14,6 +15,7 @@ node_modules/
 /work/*
 !/work/check-zyro-api.mjs
 !/work/check-zyro-hero-fold.mjs
+!/work/check-zyro-desktop.mjs
 !/work/site-qa/
 /work/site-qa/*
 !/work/site-qa/package.json

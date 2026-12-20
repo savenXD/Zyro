@@ -1,17 +1,14 @@
-import { ArrowDownToLine, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { SmoothScroll } from './interactions';
 
-const download = '/downloads/zyro-local.zip';
+import { Download } from './download-picker';
+export { Download } from './download-picker';
 const links = [['/', 'Overview'], ['/playground/', 'Playground'], ['/docs/', 'Docs']];
 
 function Wordmark() {
   return <a href="/" aria-label="Zyro Local home" className="wordmark">
     <img src="/assets/zyro-wordmark.webp" alt="zyro." width="105" height="37" />
   </a>;
-}
-
-export function Download({ className, children }) {
-  return <a href={download} download="zyro-local.zip" className={className}>{children}<ArrowDownToLine size={17} aria-hidden /></a>;
 }
 
 export function StealApiLink({ current }) {

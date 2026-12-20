@@ -29,7 +29,7 @@ async function updateStatus() {
     if (revision !== statusRevision) return;
     if (state.error) throw new Error(state.error);
     connect.disabled = !state.canConnect;
-    if (!state.relay) showStatus('offline', 'Local relay offline', 'Run node server.mjs in the Zyro folder.');
+    if (!state.relay) showStatus('offline', 'Local relay offline', 'Open Zyro Local and click Start API.');
     else if (state.busy) showStatus('pending', 'Prompt in progress', 'Wait for the current Zyro request to finish.');
     else if (state.ready) showStatus('connected', 'ChatGPT connected', 'Your local API is ready to use.');
     else if (!state.connected) showStatus('pending', 'Connecting to the local relay…', 'Zyro is starting the browser connection.');

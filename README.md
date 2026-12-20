@@ -6,7 +6,7 @@ Zyro Local connects your signed-in ChatGPT tab to your code through a local, Ope
 
 Requires Node.js 22 or newer and Chrome, Edge, or Brave.
 
-Download the ZIP from the [Zyro setup page](https://zyrolocal.vercel.app/setup/), extract it, and double-click the included `Start Zyro.cmd` on Windows or `Start Zyro.command` on macOS. On Linux, run `sh "Start Zyro.sh"` in the extracted folder. The relay has no package install. Follow the setup guide to load the extension once and test the local Playground.
+Choose your operating system on the [Zyro setup page](https://zyrolocal.vercel.app/setup/), extract the ZIP, and open Start Zyro. The control panel can start and stop the API, select a browser, create an app shortcut and show recent request activity. Load the folder named **Load this folder in Extensions** once in your browser. Node.js 22 or newer is required.
 
 For a developer checkout:
 

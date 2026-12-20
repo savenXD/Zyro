@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { createHash, randomUUID } from 'node:crypto';
 import { renameSync, rmSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { makeDownload } from './download.mjs';
+import { makeDownload, platforms, downloadName } from './download.mjs';
 import { listFiles } from './site-files.mjs';
 import { fileType, fileTypes, inputExtensions, maxFileBytes, maxFiles } from './frontend/app/attachments.mjs';
 
@@ -51,7 +51,7 @@ for (const file of await listFiles('web')) {
     if (route !== '/') assets.set(route.slice(0, -1), asset);
   }
 }
-let download;
+const downloads = new Map();
 
 const jobs = new Map();
 const workers = new Map();
@@ -61,6 +61,29 @@ const resultRetention = 15 * 60_000;
 const submissionLease = 75_000;
 const unknownSubmission = 'ChatGPT may have received this prompt. Check the conversation before sending it again.';
 let activeJob;
+const activity = new Map();
+let accepted = 0;
+let fulfilled = 0;
+let failed = 0;
+let uncertain = 0;
+const startedAt = Date.now();
+
+function recordActivity(job, state) {
+  const previous = job.activityState;
+  if (previous === state) return;
+  if (!previous && state !== 'queued') return;
+  if (previous === 'uncertain') uncertain--;
+  job.activityState = state;
+  if (state === 'queued') accepted++;
+  else if (state === 'done') fulfilled++;
+  else if (state === 'uncertain') uncertain++;
+  else if (state === 'error') failed++;
+  activity.set(job.id, { id: job.id, state, created: job.created, updated: Date.now() });
+  for (const [id] of activity) {
+    if (activity.size <= 20) break;
+    activity.delete(id);
+  }
+}
 let workerSeen = 0;
 let newChatWorkerSeen = 0;
 let lastWorkerHadTab = false;
@@ -133,6 +156,7 @@ function finish(job, outcome) {
     ...outcome, expires: Date.now() + resultRetention };
   if (job.recoverable) persistRecovery(completed);
   Object.assign(job, completed);
+  recordActivity(job, outcome.state);
   delete job.prompt;
   delete job.inputFiles;
   // Bound the memory used by binary replies independently of retained text results.
@@ -204,6 +228,7 @@ function enqueue(prompt, { newChat = false, idempotencyKey, requestId, inputFile
   if (recoverable) persistRecovery(job);
   jobs.set(job.id, job);
   activeJob = job;
+  recordActivity(job, 'queued');
   return { job };
 }
 
@@ -393,10 +418,11 @@ async function handleRequest(req, res) {
   }
   const from = req.headers.origin;
   if (api) return handleApi(req, res, apiPath, from);
-  if (req.method === 'GET' && path === '/downloads/zyro-local.zip') {
-    res.setHeader('Content-Disposition', 'attachment; filename="zyro-local.zip"');
-    download ??= await makeDownload();
-    return send(res, 200, download, 'application/zip');
+  const downloadPlatform = platforms.find(platform => path === '/downloads/' + downloadName(platform));
+  if (req.method === 'GET' && downloadPlatform) {
+    res.setHeader('Content-Disposition', 'attachment; filename="' + downloadName(downloadPlatform) + '"');
+    if (!downloads.has(downloadPlatform)) downloads.set(downloadPlatform, await makeDownload(downloadPlatform));
+    return send(res, 200, downloads.get(downloadPlatform), 'application/zip');
   }
   const asset = assets.get(path.split('?', 1)[0]);
   if (req.method === 'GET' && asset) {
@@ -414,6 +440,24 @@ async function handleRequest(req, res) {
   }
 
   expire();
+  if (req.method === 'GET' && path === '/api/desktop-status') {
+    return send(res, 200, {
+      product: 'zyro-local-relay', startedAt, accepted, fulfilled, failed, uncertain,
+      active: Boolean(activeJob),
+      recent: [...activity.values()].sort((a, b) => b.updated - a.updated),
+      connected: workers.size > 0 || Date.now() - workerSeen < 24_000,
+      hasChatTab: workers.size > 0 ? [...workers.values()].some((worker) => worker.hasTab) : lastWorkerHadTab,
+      tabStatus: workers.size ? [...workers.values()].find((worker) => worker.hasTab)?.tabStatus : lastTabStatus,
+    });
+  }
+  if (req.method === 'POST' && path === '/api/desktop-stop') {
+    if (activeJob) return send(res, 409, { error: 'A request is in progress. Wait for it to finish before stopping.' });
+    res.once('finish', () => {
+      server.close();
+      server.closeAllConnections();
+    });
+    return send(res, 200, { stopped: true });
+  }
   if (req.method === 'GET' && path === '/api/status') {
     const connected = workers.size > 0 || Date.now() - workerSeen < 24_000;
     const hasChatTab = workers.size > 0
@@ -539,8 +583,24 @@ const server = createServer((req, res) => {
   });
 });
 
-server.on('error', (error) => {
-  console.error(error.code === 'EADDRINUSE' ? 'Port 8765 is already in use.' : error.message);
+server.on('error', async (error) => {
+  if (error.code === 'EADDRINUSE') {
+    try {
+      const response = await fetch(origin + '/api/desktop-status', {
+        headers: { 'X-Local-Chat-Bridge': '1' }, signal: AbortSignal.timeout(1500),
+      });
+      if (response.ok && (await response.json()).product === 'zyro-local-relay') {
+        console.log('Zyro is already running at ' + origin + '. Open your Zyro control panel to manage it.');
+        return;
+      }
+      const legacy = await fetch(origin + '/v1/models', { signal: AbortSignal.timeout(1500) });
+      if (legacy.ok && (await legacy.json()).data?.some(model => model.id === 'zyro-local')) {
+        console.log('An older Zyro relay is already running at ' + origin + '. Stop its terminal before starting the new version.');
+        return;
+      }
+    } catch { /* The port could belong to another application. */ }
+    console.error('Another application is using port 8765. Close that application or check http://127.0.0.1:8765 before starting Zyro.');
+  } else console.error(error.message);
   process.exitCode = 1;
 });
 server.listen(8765, '127.0.0.1', () => {

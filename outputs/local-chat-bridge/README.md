@@ -4,12 +4,13 @@ Use ChatGPT in Chrome as a local text API for your own projects. Each installati
 
 ## Set up on each computer
 
-1. Extract the ZIP and open the `local-chat-bridge` folder. Install Node.js 22 or newer if needed. On Windows double-click `Start Zyro.cmd`, on macOS double-click `Start Zyro.command`, or on Linux run `sh "Start Zyro.sh"` in that folder. You can also run `node server.mjs` in a terminal inside the extracted folder (or `outputs/local-chat-bridge` in a checkout). Keep it running. The relay has no dependencies to install.
-2. Open `chrome://extensions/` in Chrome, `edge://extensions/` in Edge, or `brave://extensions/` in Brave. Enable **Developer mode**, choose **Load unpacked**, and select **Zyro Browser Extension** inside the extracted **local-chat-bridge** folder.
-3. Sign in at `https://chatgpt.com/` in the same browser profile. Zyro automatically picks an open ChatGPT tab. If there is none, the next request opens a visible tab and uses it as the default.
-4. Open **Zyro Local** in the Extensions menu and click **Copy API URL**. To pick a conversation, open its tab and click **Use this ChatGPT tab**. Click **+** to open and select a new ChatGPT tab. SDK settings are listed below.
+1. Download the ZIP for your operating system and extract **Zyro Local**. Install Node.js 22 or newer if needed.
+2. Open **Start Zyro** (Windows/macOS) or run `sh "Start Zyro.sh"` on Linux. The control panel is at `http://127.0.0.1:8766/`.
+3. Choose Chrome, Edge or Brave, click **Extensions**, enable Developer mode, then click **Load unpacked** and select **Load this folder in Extensions** in the extracted folder.
+4. Open ChatGPT, sign in, and check the control panel's connection status. Use **Create app shortcut** to add Zyro to your app launcher.
+5. Closing the panel or a ChatGPT tab does not stop the relay. Stop the API from the panel when finished. Open Zyro again after restarting the computer. The panel shows request counts for the current relay session.
 
-The visual setup guide is at `http://127.0.0.1:8765/setup/`. To update an earlier installation, replace the extracted project files and restart `node server.mjs`. If your browser was using the old **extension** folder, remove that entry from Manage Extensions and load **Zyro Browser Extension**. For later updates, click **Reload** on the extension card.
+For a source checkout, run `node desktop.mjs` in `outputs/local-chat-bridge`; use the **Zyro Browser Extension** source directory for Load unpacked. The local website and API are still served at `http://127.0.0.1:8765/`.
 
 ## Use it in a project
 

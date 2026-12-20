@@ -10,7 +10,7 @@ import { chromium } from './site-qa/node_modules/playwright-core/index.mjs';
 const workspace = fileURLToPath(new URL('../', import.meta.url));
 const temp = await mkdtemp(join(tmpdir(), 'zyro-site-qa-'));
 execFileSync('unzip', ['-q', join(workspace, 'outputs/zyro-local.zip'), '-d', temp]);
-const server = join(temp, 'local-chat-bridge/server.mjs');
+const server = join(temp, 'Zyro Local/Zyro Runtime/server.mjs');
 await writeFile(server, (await readFile(server, 'utf8')).replaceAll('8765', '18769'));
 const child = spawn(process.execPath, [server], { stdio: ['ignore', 'pipe', 'inherit'] });
 const exited = once(child, 'exit');
@@ -78,15 +78,16 @@ try {
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${address}://extensions/`);
   }
   await page.getByRole('button', { name: 'Copy relay command' }).click();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'node server.mjs');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'node "Zyro Runtime/desktop.mjs"');
   const popup = page.getByRole('group', { name: 'Example Zyro Local extension popup' });
   await popup.getByRole('button', { name: /Copy API URL/ }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await popup.locator('code').textContent());
   const setupDownloadEvent = page.waitForEvent('download');
-  await page.getByRole('link', { name: 'Download Zyro Local' }).click();
+  await page.getByRole('button', { name: 'Download Zyro Local' }).click();
+  await page.getByRole('dialog').getByRole('link', { name: /Linux/ }).click();
   const setupDownload = await setupDownloadEvent;
   const manifest = execFileSync('unzip', ['-p', await setupDownload.path(),
-    'local-chat-bridge/Zyro Browser Extension/manifest.json'], { encoding: 'utf8' });
+    'Zyro Local/Load this folder in Extensions/manifest.json'], { encoding: 'utf8' });
   assert.equal(JSON.parse(manifest).action.default_popup, 'popup.html');
   await page.goto(origin);
 
@@ -332,9 +333,10 @@ try {
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'http://127.0.0.1:8765');
 
   const downloadEvent = page.waitForEvent('download');
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Download', exact: true }).click();
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Download', exact: true }).click();
+  await page.getByRole('dialog').getByRole('link', { name: /Windows/ }).click();
   const download = await downloadEvent;
-  assert.equal(download.suggestedFilename(), 'zyro-local.zip');
+  assert.equal(download.suggestedFilename(), 'zyro-local-windows.zip');
   execFileSync('unzip', ['-tq', await download.path()]);
 
   const next = fetch(origin + '/worker/next', { headers: { ...headers, 'X-Zyro-Worker-Tab-Status': 'ready' } }).then((res) => res.json());

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyro Local</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+<header class="topbar">
+  <div class="brand"><img src="/icon.png" alt="" width="34" height="34"><strong>Zyro Local</strong></div>
+  <span class="status-pill" id="status" role="status">Checking…</span>
+</header>
+<div class="overview">
+  <section class="panel api">
+    <div class="panel-heading"><h1>Local API</h1><span id="signal" class="signal"></span></div>
+    <p id="description" class="description">Checking connection.</p>
+    <div class="endpoint"><code>http://127.0.0.1:8765/v1</code><button id="copy" class="copy" type="button">Copy</button></div>
+    <div class="power">
+      <button id="start" class="primary" type="button" disabled><span aria-hidden="true">▶</span> Start API</button>
+      <button id="stop" class="primary" type="button" disabled hidden><span aria-hidden="true">■</span> Stop API</button>
+    </div>
+  </section>
+  <section class="panel browser">
+    <div class="panel-heading"><h2>Browser</h2><span id="connection" class="connection">Offline</span></div>
+    <label class="sr-only" for="browser">Choose browser</label>
+    <select id="browser"><option value="auto">Automatic</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="brave">Brave</option></select>
+    <p id="connection-detail" class="description">Start the API to check your extension.</p>
+    <div class="browser-actions">
+      <button id="chatgpt" class="secondary">Open ChatGPT <span aria-hidden="true">↗</span></button>
+      <button id="extensions" class="text-button">Extensions <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+</div>
+<section class="panel activity">
+  <div class="panel-heading"><h2>Requests</h2><small>Current session</small></div>
+  <div class="metrics">
+    <div><span>Accepted</span><strong id="accepted">0</strong></div>
+    <div><span>Fulfilled</span><strong id="fulfilled">0</strong></div>
+    <div><span>Failed</span><strong id="failed">0</strong></div>
+  </div>
+  <div class="activity-heading"><span>Activity</span><span id="active" role="status">No requests yet</span></div>
+  <ul id="recent" aria-label="Recent requests"></ul>
+</section>
+<div class="utility">
+  <details class="setup-help"><summary>Setup help</summary><ol><li>Choose your browser and click Extensions.</li><li>Enable Developer mode and choose Load unpacked.</li><li>Select <strong>Load this folder in Extensions</strong> inside Zyro Local.</li><li>Open ChatGPT and sign in in the same browser.</li></ol></details>
+  <div class="links"><button id="shortcut" class="text-button">Create app shortcut</button><button id="playground" class="text-button">Playground ↗</button></div>
+</div>
+<p id="notice" aria-live="polite"></p>
+<footer>Closing this window keeps the API running.</footer>
+</main>
+</body></html>

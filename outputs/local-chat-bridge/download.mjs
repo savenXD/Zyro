@@ -2,17 +2,13 @@ import { deflateRawSync } from 'node:zlib';
 import { readFile } from 'node:fs/promises';
 import { listFiles } from './site-files.mjs';
 
-const baseFiles = [
-  'START HERE.txt',
-  'Start Zyro.cmd',
-  'Start Zyro.command',
-  'Start Zyro.sh',
-  'README.md',
-  'server.mjs',
-  'download.mjs',
-  'site-files.mjs',
-  'frontend/app/attachments.mjs',
-];
+import { existsSync } from 'node:fs';
+
+export const platforms = ['windows', 'macos', 'linux', 'portable'];
+export const downloadName = platform => platform === 'portable' ? 'zyro-local.zip' : `zyro-local-${platform}.zip`;
+const installed = existsSync(new URL('../Load this folder in Extensions/manifest.json', import.meta.url));
+const extensionDirectory = installed ? '../Load this folder in Extensions' : 'Zyro Browser Extension';
+const launcherFiles = { windows: 'Start Zyro.cmd', macos: 'Start Zyro.command', linux: 'Start Zyro.sh' };
 
 const crcTable = Array.from({ length: 256 }, (_, byte) => {
   for (let bit = 0; bit < 8; bit++) {
@@ -28,22 +24,31 @@ function checksum(bytes) {
 }
 
 // Keep the archive standalone, including the files needed to recreate it.
-export async function makeDownload() {
-  const files = [
-    ...baseFiles,
-    ...await listFiles('Zyro Browser Extension'),
-    ...(await listFiles('web')).filter((file) => !file.startsWith('web/downloads/')),
+export async function makeDownload(platform = 'portable') {
+  if (!platforms.includes(platform)) throw new Error('Unsupported download platform.');
+  const launchers = platform === 'portable' ? Object.values(launcherFiles) : [launcherFiles[platform]];
+  const runtimeFiles = [
+    'server.mjs', 'desktop.mjs', 'download.mjs', 'site-files.mjs', 'frontend/app/attachments.mjs',
+    ...await listFiles('desktop'),
+    ...(await listFiles('web')).filter(file => !file.startsWith('web/downloads/')),
   ];
-  const contents = await Promise.all(files.map((file) => readFile(new URL(file, import.meta.url))));
+  const extensionFiles = await listFiles(extensionDirectory);
+  const files = [
+    { source: 'desktop/README.md', target: 'README.md' },
+    ...launchers.map(file => ({ source: 'desktop/launchers/' + file, target: file })),
+    ...runtimeFiles.map(file => ({ source: file, target: 'Zyro Runtime/' + file })),
+    ...extensionFiles.map(file => ({ source: file, target: 'Load this folder in Extensions/' + file.slice(extensionDirectory.length + 1) })),
+  ];
+  const contents = await Promise.all(files.map(({ source }) => readFile(new URL(source, import.meta.url))));
   const entries = [];
   const directory = [];
   let offset = 0;
-  for (const [index, file] of files.entries()) {
-    const bytes = contents[index];
-    const name = Buffer.from('local-chat-bridge/' + file);
+  for (const [index, { target: file }] of files.entries()) {
+    const bytes = file.endsWith('.cmd') ? Buffer.from(contents[index].toString('utf8').replace(/\r?\n/g, '\r\n')) : contents[index];
+    const name = Buffer.from('Zyro Local/' + file);
     const crc = checksum(bytes);
     const compressed = deflateRawSync(bytes);
-    const executable = file === 'Start Zyro.command' || file === 'Start Zyro.sh';
+    const executable = file.endsWith('Start Zyro.command') || file.endsWith('Start Zyro.sh');
 
     const local = Buffer.alloc(30);
     local.writeUInt32LE(0x04034b50, 0);
