@@ -16,7 +16,7 @@ const browsers = [
 const steps = [
   { icon: FolderOpen, title: 'Download & extract', description: 'Choose your operating system and unzip the Zyro Local folder.' },
   { icon: MonitorPlay, title: 'Open Start Zyro', description: 'Launch the app and click Set up Zyro. Choose the browser you use for ChatGPT.' },
-  { icon: Puzzle, title: 'Connect once', description: 'Follow the guided extension setup, sign in to ChatGPT and choose your preferences.' },
+  { icon: Puzzle, title: 'Add the extension', description: 'In the browser where you already use ChatGPT, load the “Load this folder in Extensions” folder from the extracted Zyro Local download.' },
 ];
 
 export default function SetupPage() {
@@ -61,7 +61,7 @@ export default function SetupPage() {
             </div>
             <div>
               <h3>Load the browser extension</h3>
-              <p>Enable Developer mode, select Load unpacked, and choose <strong>Load this folder in Extensions</strong> inside Zyro Local.</p>
+              <p>In the browser where you already use ChatGPT, open Extensions, turn on <strong>Developer mode</strong>, and choose <strong>Load unpacked</strong>. Select <strong>Zyro Local / Load this folder in Extensions</strong> from your extracted download.</p>
               <ul className="setup-browser-list" role="list">
                 {browsers.map(({ name, logo, address }) => <li className="setup-browser" key={logo}>
                   <img src={`/assets/${logo}-logo.png`} width="25" height="25" alt="" />
@@ -70,7 +70,7 @@ export default function SetupPage() {
                 </li>)}
               </ul>
             </div>
-            <div className="setup-lifecycle"><h3>Using Zyro every day</h3><p>Closing the control window or a ChatGPT tab keeps the API running. Open Zyro again after restarting your computer. Use Stop API when you’re finished.</p><a href="/docs/">API documentation <ArrowUpRight size={15} aria-hidden /></a></div>
+            <div className="setup-lifecycle"><h3>Using Zyro every day</h3><p>Keep your browser open in the background so Zyro can answer API requests. You can minimize the browser and close the Zyro control window.</p><a href="/docs/">API documentation <ArrowUpRight size={15} aria-hidden /></a></div>
           </div>
         </details>
       </div>

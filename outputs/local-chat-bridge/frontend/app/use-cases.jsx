@@ -206,7 +206,7 @@ function renderOrbit(surfaces, geometry, progress) {
     bendSurface(mesh, .64 * bend);
     const scale = 1 - .12 * turn;
     card.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${roll}deg) rotateY(${yaw}deg) scale(${scale})`;
-    // The caption sits between the front sweep and the back of the orbit.
+    // Paint the overlapping cards in depth order.
     card.style.zIndex = Math.round(z + geometry.depth * .65);
   });
 }

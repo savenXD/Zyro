@@ -23,11 +23,11 @@
     <small>One-time setup · a few minutes</small>
   </section>
 
-  <section id="wizard" class="wizard screen" hidden aria-labelledby="wizard-title">
-    <div class="wizard-top"><button id="back" class="text-button">← Back</button><div class="steps" aria-label="Setup progress"><i></i><i></i><i></i></div><small id="step-label">Step 1 of 3</small></div>
+  <section id="wizard" class="wizard screen" hidden aria-label="Zyro setup">
+    <div class="wizard-top"><button id="back" class="text-button">← Back</button><div class="steps" aria-label="Setup progress"><i></i><i></i></div><small id="step-label">Step 1 of 2</small></div>
     <div id="step-browser" class="wizard-content">
       <h1 id="wizard-title">Choose your browser.</h1>
-      <p>Use the browser where you normally sign in to ChatGPT.</p>
+      <p>Choose the browser where you already use ChatGPT.</p>
       <div id="browser-options" class="browser-options">
         <button data-browser="chrome" type="button" class="browser-option"><img class="browser-mark" src="/chrome-logo.png" alt=""><strong>Chrome</strong><small>Google Chrome</small></button>
         <button data-browser="edge" type="button" class="browser-option"><img class="browser-mark" src="/edge-logo.png" alt=""><strong>Edge</strong><small>Microsoft Edge</small></button>
@@ -37,27 +37,15 @@
     </div>
     <div id="step-extension" class="wizard-content" hidden>
       <h1>Connect your browser.</h1>
-      <p>The extension is already included with Zyro. Add it once.</p>
-      <div class="install-grid">
-        <div class="install-instructions"><ol>
-          <li><b>Open Extensions.</b></li>
-          <li>Turn on <b>Developer mode.</b></li>
-          <li>Click <b>Load unpacked</b> and paste the folder path.</li>
-        </ol><div class="inline-actions"><button id="open-extensions" class="primary">Open Extensions ↗</button><button id="copy-folder" class="secondary">Copy folder path</button></div></div>
-        <div class="install-preview" aria-label="Extension installation preview"><div class="preview-top"><b>Extensions</b><span>Developer mode <i>●</i></span></div><div class="preview-load">＋ Load unpacked</div><div class="preview-folder"><span aria-hidden="true">▰</span><b>Load this folder<br>in Extensions</b></div><button id="show-folder" class="text-button">Show folder ↗</button></div>
+      <p>In the browser where you already use ChatGPT, open Extensions, turn on <strong>Developer mode</strong>, and choose <strong>Load unpacked</strong>.</p>
+      <div class="install-instructions">
+        <small id="extension-folder-label">Select this folder</small>
+        <code id="extension-folder-path" aria-labelledby="extension-folder-label"></code>
+        <div class="inline-actions"><button id="open-extensions" class="primary">Open Extensions ↗</button><button id="copy-folder" class="secondary">Copy folder path</button><button id="show-folder" class="text-button">Show folder ↗</button></div>
       </div>
-      <div class="wizard-bottom"><span id="extension-detected" class="connection-status" role="status">Waiting for extension…</span><button id="extension-next" class="primary continue" disabled>Continue →</button></div>
+      <p class="browser-reminder">Keep your browser open in the background so Zyro can answer API requests.</p>
+      <div class="wizard-bottom"><span id="extension-detected" class="connection-status" role="status">Browser not connected</span><button id="extension-next" class="primary continue" disabled>Finish setup →</button></div>
       <button id="extension-later" class="text-button later">Set up the extension later</button>
-    </div>
-    <div id="step-preferences" class="wizard-content" hidden>
-      <h1>Make Zyro yours.</h1>
-      <p>Sign in to ChatGPT once, then choose how Zyro should open it.</p>
-      <div class="preference-list">
-        <div class="preference"><div><b>ChatGPT account</b><small>Open ChatGPT and sign in.</small></div><button id="sign-in" class="secondary">Open ChatGPT ↗</button></div>
-        <label class="preference" for="setup-background"><div><b>Open chats in the background</b><small>Keep new ChatGPT tabs inactive when possible.</small></div><input id="setup-background" type="checkbox" class="toggle"></label>
-        <div class="preference"><div><b>App shortcut</b><small>Find Zyro in your applications and pin it from there.</small></div><div class="inline-actions"><button id="setup-shortcut" class="secondary">Create shortcut</button><button id="setup-pin" class="text-button">Pin to taskbar</button></div></div>
-      </div>
-      <button id="finish-setup" class="primary continue">Finish setup →</button>
     </div>
   </section>
 
@@ -84,7 +72,7 @@
         <button id="dashboard-docs" class="text-button">View API documentation ↗</button>
       </section>
     </div>
-    <footer><span id="connection" class="connection-status">Browser disconnected</span><span id="connection-detail">Closing this window keeps the API running.</span></footer>
+    <footer><span id="connection" class="connection-status" role="status">Browser not connected</span><span id="connection-detail">Keep your browser open in the background for the API to work.</span></footer>
   </section>
 
   <section id="docs" class="detail screen" hidden aria-labelledby="docs-title">

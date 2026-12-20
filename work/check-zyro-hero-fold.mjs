@@ -58,7 +58,9 @@ try {
   await page.waitForFunction(() => ![...document.querySelectorAll('.hero-letter > span')].some(
     (el) => getComputedStyle(el).translate !== 'none',
   ));
-  await page.waitForFunction(() => document.querySelector('.hero-artwork')?.naturalWidth === 1650);
+  await page.waitForFunction(() => document.querySelector('canvas.jelly-mascot')?.getContext('2d').getImageData(
+      Math.floor(document.querySelector('canvas.jelly-mascot').width / 2),
+      Math.floor(document.querySelector('canvas.jelly-mascot').height / 2), 1, 1).data[3] > 0);
   await page.waitForFunction(() => document.querySelector('.hero-rocket')?.naturalWidth > 0);
   assert.equal(await hero.locator('svg.hero-coin').count(), 1);
   assert.ok(await page.locator('.marketing').evaluate((node) => node.getBoundingClientRect().top >= innerHeight));
@@ -229,8 +231,9 @@ try {
     const cards = [...caption.parentElement.querySelectorAll('.case-card:has(.case-surface:not([hidden]))')];
     return { caption: Number(getComputedStyle(caption).zIndex), cards: cards.map(card => Number(getComputedStyle(card).zIndex)) };
   });
-  assert.ok(captionLayer.cards.some(layer => layer > captionLayer.caption));
-  assert.ok(captionLayer.cards.some(layer => layer < captionLayer.caption));
+  assert.ok(captionLayer.cards.length > 1);
+  assert.ok(captionLayer.cards.every(layer => layer < captionLayer.caption),
+    'Orbiting cards stay behind the caption.');
   const captionMotion = () => gallery.locator('.case-caption').evaluate(caption => {
     const style = getComputedStyle(caption);
     return { opacity: Number(style.opacity), y: new DOMMatrixReadOnly(style.transform).m42 };
@@ -372,7 +375,9 @@ try {
     assert.ok(await mobile.locator('.hero-endpoint').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight));
     assert.equal(await mobile.locator('#hero-title').evaluate((el) => el.scrollWidth <= el.clientWidth), true);
     assert.equal(await mobile.locator('#hero-title').evaluate((el) => getComputedStyle(el).animationName), 'none');
-    await mobile.waitForFunction(() => document.querySelector('.hero-artwork')?.naturalWidth === 1650);
+    await mobile.waitForFunction(() => document.querySelector('canvas.jelly-mascot')?.getContext('2d').getImageData(
+      Math.floor(document.querySelector('canvas.jelly-mascot').width / 2),
+      Math.floor(document.querySelector('canvas.jelly-mascot').height / 2), 1, 1).data[3] > 0);
     assert.ok(await mobile.locator('.hero-art').evaluate((el) => el.getBoundingClientRect().top < innerHeight));
     const endpoint = await mobile.locator('.hero-endpoint').boundingBox();
     for (const sticker of await mobile.locator('.hero-sticker').all()) {

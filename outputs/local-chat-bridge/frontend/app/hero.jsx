@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { completionPath } from './local-api';
 import { ChatGptCoin } from './site-art';
+import { JellyMascot } from './jelly-mascot';
 import { StealApiLink } from './site-frame';
 
 const heroTitle = ['Turn your ChatGPT', 'into an API.'];
@@ -45,8 +46,7 @@ export function Hero() {
       </div>
     </div>
     <div className="hero-art">
-      <img className="hero-artwork" src="/assets/zyro-terminal-skater.webp" width="1650" height="687" fetchPriority="high"
-        alt="A lavender terminal on roller skates follows a lime cable to a ChatGPT speech bubble." />
+      <JellyMascot />
       <img className="hero-sticker hero-rocket" src="/assets/zyro-rocket.svg" width="124" height="158" alt="" />
       <ChatGptCoin className="hero-sticker hero-coin" />
     </div>

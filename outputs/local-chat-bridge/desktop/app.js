@@ -31,8 +31,8 @@ function showScreen(name) {
 function showStep(index) {
   step = index;
   showScreen('wizard');
-  for (const [i,id] of ['step-browser','step-extension','step-preferences'].entries()) $(id).hidden = i !== index;
-  $('step-label').textContent = 'Step ' + (index+1) + ' of 3';
+  for (const [i,id] of ['step-browser','step-extension'].entries()) $(id).hidden = i !== index;
+  $('step-label').textContent = 'Step ' + (index+1) + ' of 2';
   document.querySelectorAll('.steps i').forEach((element,i) => element.dataset.active = String(i <= index));
   if (current) render(current);
 }
@@ -95,21 +95,23 @@ function render(data) {
   const stats = data.stats || {};
   const matching = !stats.browser || data.browser === 'auto' || stats.browser === data.browser;
   const connected = running && stats.connected && matching;
+  const ready = connected && (stats.tabStatus === 'ready' || (stats.active && stats.hasChatTab));
+  const tone = ready ? 'ready' : connected ? 'waiting' : 'offline';
   $('status').textContent = {running:'API is running',stopped:'API is stopped',blocked:'Port is in use',legacy:'Older relay running'}[data.state] || 'Checking…';
-  $('power-orbit').dataset.state = data.state;
-  $('description').textContent = data.message || (running ? (connected?'Ready for requests.':'Waiting for your browser connection.') : 'Start Zyro when you need it.');
+  $('power-orbit').dataset.tone = tone;
+  $('description').textContent = data.message || (running ? (ready ? 'Ready for requests.' : connected ? 'Waiting for ChatGPT to be ready.' : 'Open your browser with the Zyro extension enabled.') : 'Start Zyro when you need it.');
   $('start').hidden = running;
   $('stop').hidden = !running;
   $('start').disabled = busy || data.changing || data.state !== 'stopped';
   $('stop').disabled = busy || data.changing || !running || Boolean(stats.active);
   $('playground').disabled = !running || busy;
-  $('connection').textContent = connected ? (stats.tabStatus === 'ready' ? 'ChatGPT connected' : 'Extension connected') : 'Browser disconnected';
-  $('connection').dataset.connected = String(Boolean(connected));
-  $('extension-detected').textContent = connected ? 'Extension detected' : 'Waiting for extension…';
-  $('extension-detected').dataset.connected = String(Boolean(connected));
+  $('connection').textContent = ready ? 'ChatGPT connected' : connected ? 'Extension connected · ChatGPT pending' : 'Browser not connected';
+  $('connection').dataset.tone = tone;
+  $('extension-detected').textContent = connected ? 'Extension detected' : 'Browser not connected';
+  $('extension-detected').dataset.tone = connected ? 'ready' : 'offline';
   $('extension-next').disabled = busy || !connected;
-  $('settings-extension').textContent = connected ? 'Extension connected.' : 'Load or reload the extension.';
-  $('connection-detail').textContent = stats.active ? 'Request in progress' : data.background ? 'Background tabs enabled' : 'Closing the window keeps Zyro running';
+  $('extension-folder-path').textContent = data.extensionFolder;
+  $('settings-extension').textContent = connected ? 'Extension connected.' : 'Browser not connected.';
   if (!selectedBrowser) selectedBrowser = data.browser !== 'auto' ? data.browser : data.browsers[0];
   for (const button of document.querySelectorAll('.browser-option')) {
     const id = button.dataset.browser;
@@ -120,11 +122,8 @@ function render(data) {
   $('choose-browser').disabled = busy || !data.browsers.includes(selectedBrowser);
   if (document.activeElement !== $('browser')) $('browser').value = data.browser;
   for (const id of ['chrome','edge','brave']) $('browser').querySelector('option[value="' + id + '"]').disabled = !data.browsers.includes(id);
-  for (const id of ['background','setup-background']) {
-    $(id).checked = data.background;
-    $(id).disabled = busy;
-  }
-  $('setup-shortcut').textContent = data.shortcutCreated ? 'Shortcut created ✓' : 'Create shortcut';
+  $('background').checked = data.background;
+  $('background').disabled = busy;
   $('shortcut').textContent = data.shortcutCreated ? 'Recreate shortcut' : 'Create shortcut';
   for (const id of ['accepted','fulfilled','failed']) $(id).textContent = stats[id] || 0;
   $('active').textContent = stats.active && running ? 'In progress' : stats.uncertain ? stats.uncertain + ' need checking' : stats.accepted ? 'Idle' : 'No activity yet';
@@ -134,7 +133,15 @@ function render(data) {
 async function refresh() {
   if (busy) return;
   try { render(await request('/status')); }
-  catch { if (screen === 'dashboard') $('status').textContent = 'Control offline'; }
+  catch {
+    if (screen === 'dashboard') {
+      $('status').textContent = 'Control offline';
+      $('description').textContent = 'Open Zyro Local to reconnect.';
+      $('power-orbit').dataset.tone = 'offline';
+      $('connection').dataset.tone = 'offline';
+      $('connection').textContent = 'Browser not connected';
+    }
+  }
 }
 
 async function action(path) {
@@ -156,18 +163,18 @@ for(const button of document.querySelectorAll('.browser-option')) button.addEven
 $('choose-browser').addEventListener('click', async () => {
   if (!await action('/browser/'+selectedBrowser)) return;
   showStep(1);
-  if ($('extension-next').disabled) await action('/extensions');
 });
 $('open-extensions').addEventListener('click',()=>action('/extensions'));
 $('copy-folder').addEventListener('click',()=>copy(current.extensionFolder,'Extension folder path copied.'));
 $('show-folder').addEventListener('click',()=>action('/extension-folder'));
-$('extension-next').addEventListener('click',()=>showStep(2));
-$('extension-later').addEventListener('click',()=>showStep(2));
-$('sign-in').addEventListener('click',()=>action('/chatgpt'));
-for(const id of ['background','setup-background']) $(id).addEventListener('change',()=>action('/background/'+($(id).checked?'on':'off')));
-$('setup-shortcut').addEventListener('click',()=>action('/shortcut'));
+async function finishSetup() {
+  if (await action('/setup/complete')) showScreen('dashboard');
+}
+
+$('extension-next').addEventListener('click', finishSetup);
+$('extension-later').addEventListener('click', finishSetup);
+$('background').addEventListener('change',()=>action('/background/'+($('background').checked?'on':'off')));
 $('shortcut').addEventListener('click',()=>action('/shortcut'));
-$('finish-setup').addEventListener('click',async()=>{if(await action('/setup/complete')) showScreen('dashboard');});
 $('reset-setup').addEventListener('click',async()=>{if(await action('/setup/reset')) showStep(0);});
 $('nav-home').addEventListener('click',()=>showScreen('dashboard'));
 $('nav-docs').addEventListener('click',()=>showScreen('docs'));
@@ -189,7 +196,6 @@ function pinHelp() {
   $('pin-dialog').showModal();
 }
 $('pin').addEventListener('click',pinHelp);
-$('setup-pin').addEventListener('click',pinHelp);
 $('close-pin').addEventListener('click',()=>$('pin-dialog').close());
 void refresh();
 setInterval(refresh,1500);

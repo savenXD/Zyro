@@ -50,16 +50,16 @@ try {
   await page.getByRole('button',{name:/Chrome/}).click();
   await page.getByRole('button',{name:/Continue/}).click();
   await page.getByRole('heading',{name:'Connect your browser.'}).waitFor();
+  await page.locator('#extension-detected').filter({ hasText: 'Browser not connected' }).waitFor();
+  assert.equal(await page.locator('#extension-folder-path').textContent(), join(temp, 'Zyro Local', 'Load this folder in Extensions') + '/');
+  assert.ok(await page.locator('#step-extension').getByText('Keep your browser open in the background', { exact: false }).isVisible());
+  await page.getByRole('button',{name:'Open Extensions'}).click();
   await page.screenshot({path:'work/zyro-extension-setup.png'});
   const openChat = fetch(relay+'/worker/next',{headers:browserHeaders}).then(response=>response.json());
   await page.getByText('Extension detected',{exact:true}).waitFor();
-  await page.getByRole('button',{name:/Continue/}).click();
-  await page.getByRole('heading',{name:'Make Zyro yours.'}).waitFor();
-  await page.getByRole('button',{name:'Open ChatGPT'}).click();
-  await page.getByRole('button',{name:'Create shortcut'}).click();
-  await page.getByText('Zyro Local was added to your app launcher.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Finish setup'}).click();
   await page.getByText('API is running',{exact:true}).waitFor();
+  await page.locator('#power-orbit[data-tone=waiting]').waitFor();
   assert.equal((await status()).setupComplete,true);
   assert.equal((await status()).background,true);
   const command = await openChat;
@@ -79,7 +79,8 @@ try {
   assert.match(output[0].toString(), /already running/);
   const doubleExit = await doubleExited;
   assert.equal(doubleExit[0],0);
-  const worker = fetch(relay+'/worker/next', {headers:browserHeaders}).then(response=>response.json());
+  const worker = fetch(relay+'/worker/next', {headers:{...browserHeaders,'X-Zyro-Worker-Tab-Status':'ready'}}).then(response=>response.json());
+  await page.locator('#power-orbit[data-tone=ready]').waitFor();
   const pending = fetch(relay+'/v1/chat/completions', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'zyro-local',messages:[{role:'user',content:'Desktop test'}]})});
   const job=await worker;
   assert.equal(job.background,true);
@@ -99,6 +100,8 @@ try {
   await page.getByRole('button',{name:'Copy integration prompt'}).click();
   await page.getByText('Integration prompt copied.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Settings',exact:true}).click();
+  await page.getByRole('button',{name:'Create shortcut'}).click();
+  await page.getByText('Zyro Local was added to your app launcher.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Pin to taskbar'}).click();
   await page.getByRole('heading',{name:'Pin Zyro Local'}).waitFor();
   await page.getByRole('button',{name:'Done'}).click();
@@ -111,7 +114,9 @@ try {
   await page.getByText('API is stopped',{exact:true}).waitFor();
   assert.equal((await status()).state,'stopped');
   assert.equal((await status()).stats.fulfilled,1);
-  assert.match(await readFile(join(temp,'browser.log'),'utf8'),/https:\/\/chatgpt.com/);
+  await page.locator('#power-orbit[data-tone=offline]').waitFor();
+  await page.locator('#connection').filter({hasText:'Browser not connected'}).waitFor();
+  assert.match(await readFile(join(temp,'browser.log'),'utf8'),/chrome:\/\/extensions/);
   console.log('Passed: onboarding, remembered setup, background tab command, port reuse, start/stop, docs, prompt copy, activity chart, shortcut and pin guide.');
 } finally {
   await browser?.close();
