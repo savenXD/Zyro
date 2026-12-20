@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/05gpgtoghlr-l.css","style"]
+:HL["/_next/static/chunks/2jceb-flwqaxl.css","style"]
 :HL["/_next/static/chunks/2o9q_zyvdb9wo.css","style"]
 :HL["/assets/zyro-wordmark.webp","image"]
 :HL["/assets/chrome-logo.png","image"]
@@ -7,4 +7,4 @@
 :HL["/assets/zyro-extension-icon.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"setup","h":96,"c":"$Q2"}]]
-0:{"b":"lQ3tRax6dW_U7tZvRbRWV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"1oae_ceOpRV-WkULuR3xE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

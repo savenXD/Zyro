@@ -310,87 +310,12 @@ try {
   await orbit.waitFor();
   assert.equal(await cases.locator('.case-surface').count(), cardCount);
 
-  const free = page.getByRole('region', { name: 'Free forever.' });
-  const freeIntro = free.locator('.free-intro');
-  await page.locator('#free-forever[data-scroll-reveal] .free-intro').waitFor({ state: 'attached' });
-  assert.ok(await free.evaluate(section => section.previousElementSibling.id === 'use-cases' &&
-    section.nextElementSibling.id === 'get-zyro'));
-  const revealFree = async (progress) => {
-    await free.evaluate((section, progress) => {
-      const track = section.querySelector('.free-track');
-      const top = track.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: top - innerHeight + track.offsetHeight * progress, behavior: 'instant' });
-    }, progress);
-    await page.waitForFunction(progress =>
-      Math.abs(Number(document.querySelector('.free-intro').style.getPropertyValue('--free-progress')) - progress) < .004,
-    progress);
-    return freeIntro.evaluate(intro => Number(getComputedStyle(intro).clipPath.match(/circle\(([\d.]+)px/)?.[1]));
-  };
-  const title = free.getByRole('heading', { name: 'Free forever.' });
-  const art = free.locator('.free-art');
-  const waitForTitle = () => title.evaluate(heading =>
-    Promise.all(heading.getAnimations().map(animation => animation.finished.catch(() => {}))));
-  const earlyCircle = await revealFree(.38);
-  await waitForTitle();
-  assert.ok(await freeIntro.evaluate((intro, radius) =>
-    parseFloat(intro.style.getPropertyValue('--free-center')) >= radius - 1, earlyCircle));
-  const hiddenTitle = await title.boundingBox();
-  assert.ok(hiddenTitle.x >= 1440, 'Only the circle is visible at first.');
-  const almostFullCircle = await revealFree(.57);
-  await waitForTitle();
-  const enteringTitle = await title.boundingBox();
-  assert.ok(enteringTitle.x < 1440 && enteringTitle.x > 720);
-  assert.ok((await art.first().boundingBox()).y >= 1000, 'The title gets its own beat before the first picture.');
-  const fullCircle = await revealFree(.82);
-  assert.ok(earlyCircle > 0 && almostFullCircle > earlyCircle && fullCircle > almostFullCircle);
-  assert.ok(await freeIntro.evaluate((intro, radius) => {
-    const bounds = intro.getBoundingClientRect();
-    return bounds.top <= 2 && bounds.bottom >= innerHeight &&
-      radius >= Math.hypot(intro.clientWidth / 2, intro.clientHeight * .58);
-  }, fullCircle));
-  const movingTitle = await title.boundingBox();
-  await waitForTitle();
-  const centeredTitle = await title.boundingBox();
-  assert.ok(movingTitle.x > centeredTitle.x + 8, 'A fast scroll still shows an intermediate title position.');
-  assert.ok(Math.abs(centeredTitle.x + centeredTitle.width / 2 - 720) < 85);
-  assert.ok(Math.abs(centeredTitle.y + centeredTitle.height / 2 - 500) < 100);
-
-  await revealFree(1);
-  await waitForTitle();
-  const settledTitle = await title.boundingBox();
-  const firstFrame = await art.first().boundingBox();
-  const firstGap = firstFrame.y - settledTitle.y - settledTitle.height;
-  assert.ok(firstGap > 0 && firstGap < 370, 'The first image follows the headline without overlapping it.');
-
-  assert.equal(await art.count(), 2);
-  const artTrace = async (index, screenTop) => art.nth(index).evaluate((frame, screenTop) => {
-    scrollTo({top:scrollY + frame.getBoundingClientRect().top - screenTop,behavior:'instant'});
-  }, screenTop);
-  for (let index = 0; index < 2; index++) {
-    const image = art.nth(index).locator('img');
-    await image.evaluate(img => img.decode());
-    assert.ok(await image.evaluate(img => img.naturalHeight === img.naturalWidth * 1.5));
-    assert.equal(await art.nth(index).locator('.free-corners i').count(), 4);
-    await artTrace(index, 770);
-    await page.waitForFunction((index) => Number(document.querySelectorAll('.free-pair')[index].style.getPropertyValue('--free-pan')) > 0,
-      index);
-    const offset = await art.nth(index).evaluate(frame => frame.getBoundingClientRect().y - frame.previousElementSibling.getBoundingClientRect().y);
-    const firstPan = await image.evaluate(img => new DOMMatrixReadOnly(getComputedStyle(img).transform).m42);
-    await artTrace(index, 360);
-    await page.waitForFunction((index) => Number(document.querySelectorAll('.free-pair')[index].style.getPropertyValue('--free-pan')) > .3,
-      index);
-    assert.ok(await image.evaluate(img => new DOMMatrixReadOnly(getComputedStyle(img).transform).m42) > firstPan);
-    assert.ok(await art.nth(index).evaluate((frame, offset) =>
-      Math.abs(frame.getBoundingClientRect().y - frame.previousElementSibling.getBoundingClientRect().y - offset) < 1, offset));
-  }
-  assert.ok(await free.evaluate(section => {
-    const last = section.querySelector('.free-pair:last-child .free-art').getBoundingClientRect();
-    const gap = section.nextElementSibling.getBoundingClientRect().top - last.bottom;
-    return gap > innerHeight * .15 && gap < innerHeight * .3;
-  }), 'Get Zyro follows the last picture after a short gap.');
-  await revealFree(.27);
-  assert.ok(await freeIntro.evaluate(intro => Number(intro.style.getPropertyValue('--free-opening')) < .5));
-
+  assert.equal(await page.locator('#free-forever').count(), 0);
+  assert.ok(await cases.evaluate(section => section.nextElementSibling.id === 'get-zyro'));
+  assert.ok(await cases.evaluate(section =>
+    Math.abs(section.nextElementSibling.getBoundingClientRect().top - section.getBoundingClientRect().bottom) < 2
+  ), 'The download section follows the use cases without a gap.');
+  await page.locator('#get-zyro').scrollIntoViewIfNeeded();
   await page.getByRole('heading', { name: 'Get Zyro.' }).waitFor();
   const ribbons = page.locator('main > #get-zyro:last-child > .get-ribbons:has(+ .get-bottom)');
   assert.equal(await ribbons.count(), 1);
@@ -474,16 +399,9 @@ try {
       await mobileCases.screenshot({ path: join(workspace, 'work/zyro-cases-mobile.png') });
       await mobile.screenshot({ path: join(workspace, 'work/zyro-mobile.png'), fullPage: true });
     }
-    const mobileFree = mobile.getByRole('region', { name: 'Free forever.' });
-    await mobileFree.scrollIntoViewIfNeeded();
-    const mobileFreeArt = mobileFree.locator('.free-art');
-    assert.equal(await mobileFreeArt.count(), 2);
-    for (const frame of await mobileFreeArt.all()) {
-      await frame.locator('img').evaluate(img => img.decode());
-      const noteIsBelow = await frame.evaluate(node => node.previousElementSibling.getBoundingClientRect().top >= node.getBoundingClientRect().bottom);
-      assert.ok(noteIsBelow);
-    }
-    assert.equal(await mobileFree.locator('.free-intro').evaluate(intro => getComputedStyle(intro).clipPath), 'none');
+    assert.equal(await mobile.locator('#free-forever').count(), 0);
+    assert.equal(await mobile.locator('#use-cases + #get-zyro').count(), 1);
+    await mobile.getByRole('heading', { name: 'Get Zyro.' }).scrollIntoViewIfNeeded();
     await mobile.goto(origin + '/setup/');
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await mobile.close();

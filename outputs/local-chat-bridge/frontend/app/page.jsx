@@ -3,7 +3,6 @@ import {
 } from 'lucide-react';
 import { LegacyLandingLinks, Reveal } from './interactions';
 import { FeatureTrail } from './feature-trail';
-import { FreeForever } from './free-forever';
 import { Hero } from './hero';
 import { ChatGptCoin, SparkSticker } from './site-art';
 import { Download, SiteFrame } from './site-frame';
@@ -91,7 +90,6 @@ export default function Home() {
       </section>
     </div>
     <UseCases />
-    <FreeForever />
     <GetZyro />
   </SiteFrame>;
 }
