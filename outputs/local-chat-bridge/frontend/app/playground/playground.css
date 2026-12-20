@@ -196,3 +196,7 @@
 .chat-attachment-download img { display: block; width: auto; max-width: 100%; max-height: 24rem; object-fit: contain; }
 .chat-attachment-download span { display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: .5rem .75rem; }
 .chat-file-list button:focus-visible { outline-offset: -3px; }
+
+.playground-local-link { padding: .55rem .8rem; border: 1px solid #48424b; border-radius: .7rem; color: #f5f3f0; font-weight: 700; }
+.playground-local-link:first-child { background: #d3ee9e; color: #101010; border-color: #d3ee9e; }
+.playground-local-link:hover { text-decoration: underline; }

@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUp, Check, CircleAlert, Copy, Download, MessageSquare, Paperclip, X } from 'lucide-react';
+import { localOrigin } from './local-api';
 import { fileType, inputExtensions, maxFileBytes, maxFiles } from './attachments.mjs';
 import { clearPendingJob, followPlaygroundJob, getPendingJob, getPlaygroundConnection } from './playground-relay';
 
@@ -118,6 +119,24 @@ function ReplyFile({ attachment }) {
 }
 
 export function Playground() {
+  const [local, setLocal] = useState(false);
+  useEffect(() => setLocal(window.location.hostname === '127.0.0.1'), []);
+  if (local) return <LocalPlayground />;
+  return <section className="playground" aria-labelledby="playground-title">
+    <div className="page-shell playground-bar"><h1 id="playground-title">Playground</h1></div>
+    <div className="chat-empty">
+      <span className="chat-empty-icon"><MessageSquare size={24} aria-hidden /></span>
+      <h2>Open Zyro on your computer.</h2>
+      <p>Start Zyro Local to send messages through your own ChatGPT browser session.</p>
+      <div className="suggestions">
+        <a className="playground-local-link" href={localOrigin + '/playground/'}>Open local playground</a>
+        <a className="playground-local-link" href="/setup/">Set up Zyro</a>
+      </div>
+    </div>
+  </section>;
+}
+
+function LocalPlayground() {
   const [prompt, setPrompt] = useState('');
   const [files, setFiles] = useState(emptyFiles);
   const picker = useRef();

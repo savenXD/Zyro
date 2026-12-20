@@ -17,3 +17,9 @@ try {
 } finally {
   await rm(staging, { recursive: true, force: true });
 }
+
+// The exported site must provide the download even when hosted without Node.
+const packageScript = fileURLToPath(new URL('../../../scripts/package.mjs', here));
+const packaged = spawnSync(process.execPath, [packageScript], { cwd: here, stdio: 'inherit' });
+if (packaged.error) throw packaged.error;
+if (packaged.status !== 0) process.exit(packaged.status ?? 1);

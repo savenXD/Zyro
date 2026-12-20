@@ -11,7 +11,7 @@ function Wordmark() {
 }
 
 export function Download({ className, children }) {
-  return <a href={download} download className={className}>{children}<ArrowDownToLine size={17} aria-hidden /></a>;
+  return <a href={download} download="zyro-local.zip" className={className}>{children}<ArrowDownToLine size={17} aria-hidden /></a>;
 }
 
 export function StealApiLink({ current }) {

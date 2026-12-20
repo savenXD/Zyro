@@ -279,3 +279,7 @@ body:has(.setup-flow) .wordmark img { filter: grayscale(1); }
   .setup-hero { grid-template-columns: 1fr; }
   .setup-art { display: none; }
 }
+
+.setup-launchers { display: grid; gap: .35rem; margin-top: .8rem; }
+.setup-launchers li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .7rem; padding: .5rem .7rem; border: 1px solid #20221935; border-radius: .45rem; background: #ffffffb0; }
+.setup-launchers code { overflow-wrap: anywhere; font-size: .86rem; }

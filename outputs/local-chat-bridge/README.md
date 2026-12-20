@@ -4,7 +4,7 @@ Use ChatGPT in Chrome as a local text API for your own projects. Each installati
 
 ## Set up on each computer
 
-1. Install Node.js 22 or newer. Open a terminal in the extracted `local-chat-bridge` folder, or in `outputs/local-chat-bridge` if you cloned the GitHub repository. Run `node server.mjs` and leave it running. The relay has no dependencies to install.
+1. Extract the ZIP and open the `local-chat-bridge` folder. Install Node.js 22 or newer if needed. On Windows double-click `Start Zyro.cmd`, on macOS double-click `Start Zyro.command`, or on Linux run `sh "Start Zyro.sh"` in that folder. You can also run `node server.mjs` in a terminal inside the extracted folder (or `outputs/local-chat-bridge` in a checkout). Keep it running. The relay has no dependencies to install.
 2. Open `chrome://extensions/` in Chrome, `edge://extensions/` in Edge, or `brave://extensions/` in Brave. Enable **Developer mode**, choose **Load unpacked**, and select **Zyro Browser Extension** inside the extracted **local-chat-bridge** folder.
 3. Sign in at `https://chatgpt.com/` in the same browser profile. Zyro automatically picks an open ChatGPT tab. If there is none, the next request opens a visible tab and uses it as the default.
 4. Open **Zyro Local** in the Extensions menu and click **Copy API URL**. To pick a conversation, open its tab and click **Use this ChatGPT tab**. Click **+** to open and select a new ChatGPT tab. SDK settings are listed below.

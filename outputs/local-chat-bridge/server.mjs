@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createHash, randomUUID } from 'node:crypto';
 import { renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,6 +27,7 @@ const mimeTypes = {
   ico: 'image/x-icon', woff2: 'font/woff2',
 };
 for (const file of await listFiles('web')) {
+  if (file.startsWith('web/downloads/')) continue;
   const name = file.slice('web/'.length);
   const mime = mimeTypes[name.split('.').at(-1)] ?? 'application/octet-stream';
   const body = await readFile(new URL(file, import.meta.url));
@@ -49,7 +51,7 @@ for (const file of await listFiles('web')) {
     if (route !== '/') assets.set(route.slice(0, -1), asset);
   }
 }
-const download = await makeDownload();
+let download;
 
 const jobs = new Map();
 const workers = new Map();
@@ -393,6 +395,7 @@ async function handleRequest(req, res) {
   if (api) return handleApi(req, res, apiPath, from);
   if (req.method === 'GET' && path === '/downloads/zyro-local.zip') {
     res.setHeader('Content-Disposition', 'attachment; filename="zyro-local.zip"');
+    download ??= await makeDownload();
     return send(res, 200, download, 'application/zip');
   }
   const asset = assets.get(path.split('?', 1)[0]);
@@ -548,4 +551,13 @@ server.listen(8765, '127.0.0.1', () => {
     console.error('Could not clean up Zyro recovery state:', error.message);
   }
   console.log('Zyro Local is listening at ' + origin);
+  console.log('Open ' + origin + '/setup/ to finish setup. Keep this window open while using Zyro.');
+  if (process.argv.includes('--open')) {
+    const url = origin + '/setup/#install-extension';
+    const [command, args] = process.platform === 'win32' ? ['cmd.exe', ['/d', '/c', 'start', '', url]]
+      : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+    const browser = spawn(command, args, { stdio: 'ignore', detached: true, windowsHide: true });
+    browser.on('error', () => console.log('Open ' + url + ' in your browser.'));
+    browser.unref();
+  }
 });
