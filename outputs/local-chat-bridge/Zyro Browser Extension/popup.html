@@ -13,22 +13,9 @@
       <div class="brand">
         <h1><img src="wordmark.webp" width="108" height="36" alt="Zyro Local"></h1>
       </div>
-      <div class="toolbar-actions">
-        <a class="setup-link" href="http://127.0.0.1:8766/" target="_blank" rel="noopener">
-          Setup
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7M7 7h10v10"></path>
-          </svg>
-        </a>
-        <div class="info">
-          <button class="icon-button" id="info-button" type="button" aria-label="About the local API" aria-describedby="api-info">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8h.01"></path>
-            </svg>
-          </button>
-          <div class="info-tip" role="tooltip" id="api-info">Send chat requests through the selected ChatGPT tab. The URL works on this computer while Zyro and your browser are running.</div>
-        </div>
-      </div>
+      <a class="setup-link" href="http://127.0.0.1:8766/" target="_blank" rel="noopener">
+        Dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+      </a>
     </header>
 
     <div class="connection" data-state="pending" role="status">
@@ -44,20 +31,6 @@
       </div>
     </div>
 
-    <section class="endpoint" aria-labelledby="endpoint-title">
-      <div class="endpoint-header">
-        <h2 id="endpoint-title">Your local API</h2>
-        <span>POST</span>
-      </div>
-      <code id="endpoint-url">http://127.0.0.1:8765/zyro/gpt-6.2-sol</code>
-      <button id="copy-url" class="primary" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 5a1 1 0 0 0-1-1H6a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1"></path>
-        </svg>
-        <span>Copy API URL</span>
-      </button>
-    </section>
-
     <div class="chat-actions" role="group" aria-label="ChatGPT tab">
       <button id="connect" aria-label="Use this ChatGPT tab" type="button" disabled>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -69,9 +42,23 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14"></path>
         </svg>
-        New ChatGPT tab
+        New chat
       </button>
     </div>
+
+    <section class="endpoint" aria-labelledby="endpoint-title">
+      <div class="endpoint-header">
+        <h2 id="endpoint-title">Chat endpoint</h2>
+        <span>POST</span>
+      </div>
+      <code id="endpoint-url"><span>http://127.0.0.1:8765</span><span>/v1/chat/completions</span></code>
+      <button id="copy-url" class="primary" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 5a1 1 0 0 0-1-1H6a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1"></path>
+        </svg>
+        <span>Copy API URL</span>
+      </button>
+    </section>
 
     <p id="feedback" role="status"></p>
     <span class="sr-only" id="copy-status" role="status"></span>

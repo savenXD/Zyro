@@ -8,8 +8,6 @@ const status = document.querySelector('#status');
 const statusDetail = document.querySelector('#status-detail');
 const connection = status.closest('.connection');
 const feedback = document.querySelector('#feedback');
-const infoButton = document.querySelector('#info-button');
-const info = infoButton.parentElement;
 let selecting = false;
 let copyTimer;
 let statusTimer;
@@ -29,11 +27,11 @@ async function updateStatus() {
     if (revision !== statusRevision) return;
     if (state.error) throw new Error(state.error);
     connect.disabled = !state.canConnect;
-    if (!state.relay) showStatus('offline', 'Local relay offline', 'Open Zyro Local and click Start API.');
-    else if (state.busy) showStatus('pending', 'Prompt in progress', 'Wait for the current Zyro request to finish.');
-    else if (state.ready) showStatus('connected', 'ChatGPT connected', 'Your local API is ready to use.');
-    else if (!state.connected) showStatus('pending', 'Connecting to the local relay…', 'Zyro is starting the browser connection.');
-    else if (!state.selected) showStatus('pending', 'ChatGPT will open on request', 'You can also open a ChatGPT tab below.');
+    if (!state.relay) showStatus('offline', 'API stopped', 'Open Zyro Local and click Start API.');
+    else if (state.busy) showStatus('pending', 'Request in progress', 'Waiting for ChatGPT.');
+    else if (state.ready) showStatus('connected', 'ChatGPT connected', 'Ready for requests.');
+    else if (!state.connected) showStatus('pending', 'Connecting…', 'Checking your browser connection.');
+    else if (!state.selected) showStatus('pending', 'Extension connected', 'Open ChatGPT or send a request.');
     else showStatus('pending', 'ChatGPT isn’t ready', state.detail ?? 'Check that you’re signed in and the tab is open.');
   } catch (error) {
     if (revision !== statusRevision) return;
@@ -91,14 +89,6 @@ copyUrl.addEventListener('click', async () => {
     copyStatus.textContent = '';
     feedback.textContent = 'Select the API URL above to copy it.';
   }
-});
-
-const showInfo = () => info.removeAttribute('data-dismissed');
-info.addEventListener('pointerenter', showInfo);
-infoButton.addEventListener('focus', showInfo);
-infoButton.addEventListener('click', showInfo);
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') info.setAttribute('data-dismissed', '');
 });
 
 void updateStatus();
