@@ -6,6 +6,7 @@ import './docs.css';
 export const metadata = { title: 'Docs · Zyro Local', description: 'Install Zyro and connect your project to the local ChatGPT API.' };
 
 const endpoint = localOrigin + '/v1';
+const playgroundUrl = localOrigin + '/playground/';
 const shellContinuation = String.fromCharCode(92);
 const curl = [
   'curl --fail-with-body ' + endpoint + '/chat/completions ' + shellContinuation,
@@ -84,8 +85,10 @@ for (const warning of message.attachment_errors ?? []) console.warn(warning);`;
 const contract = `Zyro Local integration contract
 Relay: ${localOrigin} (loopback only; same computer as ChatGPT)
 Endpoint: POST /v1/chat/completions; models: GET /v1/models
-Request: application/json; model zyro-local; stream false; n 1
-messages: role + nonempty text; final role user. Final user content can be
+Request: application/json; model zyro-local; stream false; n 1.
+Roles: system, developer, user, assistant. Use nonempty text and end with a
+user message. Roles are forwarded as text context through the selected tab.
+Final user content can be
 an array with text plus image_url or file parts. Use inline base64 data URLs.
 image_url.image_url.url is the image data URL. file.file contains filename
 and file_data. Send a matching MIME type; max 4 files / 10 MiB total.
@@ -101,6 +104,7 @@ No live stream, tools, remote input URLs, or upload-by-file-id.`;
 
 const sections = [
   ['setup', 'Quick start'],
+  ['check-connection', 'Check your connection'],
   ['first-request', 'Send your first request'],
   ['api-settings', 'API settings'],
   ['javascript', 'JavaScript example'],
@@ -125,7 +129,7 @@ export default function DocsPage() {
         <header className="docs-intro">
           <p className="docs-kicker">Zyro Local documentation</p>
           <h1>Connect a project.</h1>
-          <p>Zyro exposes an OpenAI-compatible text API on your computer. The browser extension sends prompts through your signed-in ChatGPT tab and returns the finished text to your app.</p>
+          <p>Zyro serves an OpenAI-compatible Chat Completions endpoint on your computer. The browser extension sends prompts through your signed-in ChatGPT tab and returns the completed reply and any available files.</p>
         </header>
 
         <nav className="docs-contents" aria-label="On this page">
@@ -139,17 +143,25 @@ export default function DocsPage() {
           <section id="setup">
             <h2>Quick start</h2>
             <ol>
-              <li>Install Node.js 22 or newer, extract the Zyro ZIP, and open a terminal inside <code>local-chat-bridge</code>.</li>
-              <li>Run <code>node server.mjs</code> and leave the terminal open. The relay listens at <code>{localOrigin}</code>.</li>
-              <li>In Chrome, Edge, or Brave, open Manage Extensions, turn on Developer mode, and use Load unpacked to select <strong>Zyro Browser Extension</strong>.</li>
-              <li>Sign in to ChatGPT in that browser profile. Open the <a href="/playground/">Playground</a> and send a message to check the connection.</li>
+              <li>Install Node.js 22 or newer. <a href="/setup/">Download Zyro Local</a> for your operating system and unzip it.</li>
+              <li>Open <strong>Start Zyro</strong> and click <strong>Set up Zyro</strong>. On Linux, run <code>sh "Start Zyro.sh"</code> from the extracted folder.</li>
+              <li>In Chrome, Edge, or Brave, open Extensions, turn on Developer mode, and choose <strong>Load unpacked</strong>. Select <strong>Load this folder in Extensions</strong> from the extracted download.</li>
+              <li>Open ChatGPT and sign in using that browser profile. In Zyro’s control panel, click <strong>Start API</strong> if the API is stopped.</li>
             </ol>
-            <p>For illustrated steps and browser-specific extension addresses, see the <a href="/setup/">setup guide</a>.</p>
+            <p>See the <a href="/setup/#setup-help">manual setup guide</a> for browser-specific extension addresses and the desktop launch command.</p>
+          </section>
+
+          <section id="check-connection">
+            <h2>Check your connection</h2>
+            <p>Open the <a href={playgroundUrl}>local Playground</a>. When it says <strong>ChatGPT tab connected</strong>, send a short prompt to test the whole connection. If the extension is connected with no tab open, Zyro can open one when you send.</p>
+            <p>If you see <strong>Connect the API</strong>, follow the setup link. Keep your selected browser open with the extension enabled. The Playground checks the connection automatically.</p>
+            <p>To check the relay from a terminal, run the command below. A response listing <code>zyro-local</code> confirms the relay is running. A Playground reply confirms the browser can send prompts.</p>
+            <Example title="cURL · List models" label="relay check">{'curl --fail-with-body ' + endpoint + '/models'}</Example>
           </section>
 
           <section id="first-request">
             <h2>Send your first request</h2>
-            <p>Run this command on the same computer as the relay. The <code>messages</code> array supplies the input, and the completed answer is in <code>choices[0].message.content</code>.</p>
+            <p>Run this command in Bash or a compatible shell on the same computer as the relay. Read the completed answer in <code>choices[0].message.content</code>.</p>
             <Example title="cURL · Chat completion" label="cURL request">{curl}</Example>
             <p>Send <code>stream: false</code> or omit it. Zyro returns one complete text response. The attachment API can return files alongside the text. The relay does not stream tokens or accept tool calls.</p>
           </section>
@@ -174,7 +186,7 @@ export default function DocsPage() {
 
           <section id="attachments">
             <h2>Send and receive images and documents</h2>
-            <p>In the <a href="/playground/">Playground</a>, use the paperclip, drop files onto the composer, or paste an image. Add a prompt explaining what to do with the files. If ChatGPT returns a file Zyro can read, the reply shows a download link and previews supported images.</p>
+            <p>In the <a href={playgroundUrl}>local Playground</a>, use the paperclip, drop files onto the composer, or paste an image. Add a prompt explaining what to do with the files. If ChatGPT returns a file Zyro can read, the reply shows a download link and previews supported images.</p>
             <p>Through the API, give the final user message a <code>content</code> array. Include a <code>text</code> part plus the image or document parts. Use base64 data URLs. Earlier messages continue to use text strings.</p>
             <dl className="docs-settings">
               <div><dt>Image input</dt><dd><code>type: "image_url"</code> with <code>image_url.url</code>. Supports PNG, JPEG, and non-animated GIF.</dd></div>
@@ -224,9 +236,11 @@ export default function DocsPage() {
             <h2>Troubleshooting</h2>
             <dl className="docs-troubleshooting">
               <dt>Connection refused</dt>
-              <dd>Run <code>node server.mjs</code> from the extracted folder. Check that your project uses <code>{localOrigin}</code> for the relay host and port.</dd>
+              <dd><a href="/setup/#start-api">Start the API</a> in the Zyro control panel. Check that your project uses <code>{localOrigin}</code> for the relay host and port.</dd>
               <dt>Extension disconnected · HTTP 503</dt>
-              <dd>Leave the browser open, check that Zyro Local is enabled, and sign in to ChatGPT in that profile. Reload the extension from Manage Extensions after updating it.</dd>
+              <dd>Open the browser selected in the Zyro control panel and enable the extension in your ChatGPT profile. Reload the extension from Manage Extensions after updating it.</dd>
+              <dt>ChatGPT cannot accept messages</dt>
+              <dd>Open the selected tab, sign in if needed, and check the message box. Save or clear any unsent draft and wait for any active ChatGPT reply to finish.</dd>
               <dt>Another prompt is running · HTTP 409</dt>
               <dd>Zyro handles one request at a time across the Playground and API. Wait for it to finish before sending another.</dd>
             </dl>

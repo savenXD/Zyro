@@ -2,11 +2,13 @@
 
 Zyro Local connects your signed-in ChatGPT tab to your code through a local, OpenAI-compatible chat API. It includes a Node.js relay, a Chromium extension, and a browser playground.
 
+[![Zyro Local homepage with Aiza, the furry mascot between two code brackets](docs/screenshots/home.webp)](docs/screenshots/home.webp)
+
 ## Quick start
 
 Requires Node.js 22 or newer and Chrome, Edge, or Brave.
 
-Choose your operating system on the [Zyro setup page](https://zyrolocal.vercel.app/setup/), extract the ZIP, and open Start Zyro. The control panel can start and stop the API, select a browser, create an app shortcut and show recent request activity. Load the folder named **Load this folder in Extensions** once in your browser. Node.js 22 or newer is required.
+Choose your operating system on the [Zyro setup page](https://zyrolocal.vercel.app/setup/), extract the ZIP, and open Start Zyro. The control panel can start and stop the API, select a browser, create an app shortcut and show recent request activity. Load the folder named **Load this folder in Extensions** once in your browser.
 
 For a developer checkout:
 
@@ -24,17 +26,13 @@ The checkout includes the built website. The relay itself needs no package insta
 
 ## Screenshots
 
-### Homepage
+| Unlimited API calls | Use in your next |
+| --- | --- |
+| [![Unlimited API calls section with the relay usage artwork](docs/screenshots/unlimited-api.webp)](docs/screenshots/unlimited-api.webp) | [![Use-case cards bending into an arc around the caption partway through the scroll animation](docs/screenshots/use-cases.webp)](docs/screenshots/use-cases.webp) |
 
-![Zyro Local homepage showing the local API and setup button](docs/screenshots/home.webp)
-
-### Playground
-
-![Zyro Local playground with its prompt composer and relay connection status](docs/screenshots/playground.webp)
-
-### Setup guide
-
-![Zyro Local setup guide with the download and installation steps](docs/screenshots/setup.webp)
+| Get Zyro | API docs |
+| --- | --- |
+| [![Get Zyro download section with colorful ribbons and a download button](docs/screenshots/get-zyro.webp)](docs/screenshots/get-zyro.webp) | [![API documentation showing the contents sidebar, quick start, and connection check](docs/screenshots/api-docs.webp)](docs/screenshots/api-docs.webp) |
 
 ## Call the API
 

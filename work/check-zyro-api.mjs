@@ -49,6 +49,19 @@ try {
   assert.equal((await completion({ ...prompt, stream: true })).status, 400);
   assert.equal((await completion({ ...prompt, model: 'different' })).status, 400);
 
+  const preferences = (browser) => fetchAt('/api/desktop-preferences',
+    post({ browser, background: false }, { ...bridge, Origin: relay }));
+  assert.equal((await preferences('edge')).status, 200);
+  const chromePoll = fetchAt('/worker/next', {
+    headers: { ...bridge, 'X-Zyro-Worker-Browser': 'chrome', 'X-Zyro-Worker-Guarded': '1' },
+  });
+  await chromePoll;
+  const edgeStatus = await fetchAt('/api/status', { headers: bridge }).then((response) => response.json());
+  assert.equal(edgeStatus.connected, false);
+  assert.equal(edgeStatus.hasChatTab, false);
+  assert.equal((await completion(prompt)).status, 503);
+  assert.equal((await preferences('auto')).status, 200);
+
   const next = worker();
   const response = completion(prompt);
   const first = await next;

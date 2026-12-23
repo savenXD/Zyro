@@ -27,7 +27,7 @@ async function request(path, { body, timeout = 7000, signal } = {}) {
 
 export async function getPlaygroundConnection(signal) {
   const { connected, hasChatTab, tabStatus, jobInProgress } = await request('/api/status', { signal });
-  if (!connected) return { state: 'offline', text: 'Browser extension disconnected' };
+  if (!connected) return { state: 'disconnected', text: 'Browser extension disconnected' };
   if (jobInProgress) return { state: 'pending', text: 'Zyro is handling a prompt' };
   if (!hasChatTab) return { state: 'ready', text: 'Ready · Zyro will open ChatGPT' };
   if (tabStatus === 'ready' || tabStatus === undefined) return { state: 'ready', text: 'ChatGPT tab connected' };

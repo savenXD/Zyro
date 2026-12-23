@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, FolderOpen, MonitorPlay, Puzzle } from 'lucide-react';
 import { CopyButton, Reveal } from '../interactions';
+import { controlOrigin, localOrigin } from '../local-api';
 import { Download, SiteFrame } from '../site-frame';
 import './setup.css';
 
@@ -16,7 +17,7 @@ const browsers = [
 const steps = [
   { icon: FolderOpen, title: 'Download & extract', description: 'Choose your operating system and unzip the Zyro Local folder.' },
   { icon: MonitorPlay, title: 'Open Start Zyro', description: 'Launch the app and click Set up Zyro. Choose the browser you use for ChatGPT.' },
-  { icon: Puzzle, title: 'Add the extension', description: 'In the browser where you already use ChatGPT, load the “Load this folder in Extensions” folder from the extracted Zyro Local download.' },
+  { icon: Puzzle, title: 'Connect your browser', description: 'Enable Developer mode in Extensions, choose Load unpacked, and select “Load this folder in Extensions.” Then open ChatGPT and sign in.' },
 ];
 
 export default function SetupPage() {
@@ -36,7 +37,7 @@ export default function SetupPage() {
           </Reveal>
         </section>
 
-        <section className="setup-guide" aria-labelledby="guide-title">
+        <section className="setup-guide" id="install-extension" aria-labelledby="guide-title">
           <div className="setup-guide-intro"><h2 id="guide-title">Three simple steps.</h2><a href="#setup-help" className="setup-help-link">Need help? <ArrowDown size={15} aria-hidden /></a></div>
           <ol className="setup-steps" role="list">
             {steps.map(({ icon: Icon, title, description }, index) => <Reveal as="li" key={title} delay={index * .055} className="setup-step">
@@ -46,9 +47,9 @@ export default function SetupPage() {
           </ol>
         </section>
 
-        <section className="setup-final" aria-label="Returning users">
-          <div><h2>Already set up?</h2><p>Open Zyro from your application menu, start the API when needed, and copy the integration prompt.</p></div>
-          <a className="setup-open" href="http://127.0.0.1:8766/">Open Zyro Local <ArrowUpRight size={16} aria-hidden /></a>
+        <section className="setup-final" id="start-api" aria-labelledby="start-api-title">
+          <div><h2 id="start-api-title">Start the API</h2><p>Open Start Zyro and click <strong>Start API</strong>. Keep your browser open with the extension enabled, then check the connection in the <a href={localOrigin + '/playground/'}>local Playground</a>.</p></div>
+          <a className="setup-open" href={controlOrigin + '/'}>Open Zyro Local <ArrowUpRight size={16} aria-hidden /></a>
         </section>
         <details className="setup-help" id="setup-help">
           <summary>Manual setup & troubleshooting <ArrowDown size={17} aria-hidden /></summary>

@@ -68,7 +68,7 @@ let backgroundTabs = false;
 let preferredBrowser = 'auto';
 let openChatRequested = false;
 let lastWorkerBrowser;
-const workerSeenByBrowser = new Map();
+const workerReports = new Map();
 function activitySeries() {
   const latest = Math.floor(Date.now() / activityInterval) * activityInterval;
   return Array.from({ length: 12 }, (_, index) => {
@@ -224,6 +224,12 @@ function matchesPreferredBrowser(worker) {
   return preferredBrowser === 'auto' || !worker.browser || worker.browser === preferredBrowser;
 }
 
+function lastPreferredWorker() {
+  return [...workerReports.values()]
+    .filter(matchesPreferredBrowser)
+    .reduce((latest, worker) => !latest || worker.seenAt >= latest.seenAt ? worker : latest, undefined);
+}
+
 function enqueue(prompt, { newChat = false, idempotencyKey, requestId, inputFiles = [] } = {}) {
   if (!prompt || prompt.length > 16_000) return { status: 400, error: 'Enter up to 16,000 characters.' };
   const recoverable = Boolean(idempotencyKey || requestId);
@@ -237,8 +243,7 @@ function enqueue(prompt, { newChat = false, idempotencyKey, requestId, inputFile
   }
   if (activeJob) return { status: 409, error: 'A prompt is already in progress.' };
   const selectedWorkers = [...workers.values()].filter(matchesPreferredBrowser);
-  const selectedSeen = preferredBrowser === 'auto' ? workerSeen
-    : Math.max(workerSeenByBrowser.get(preferredBrowser) ?? 0, workerSeenByBrowser.get('legacy') ?? 0);
+  const selectedSeen = lastPreferredWorker()?.seenAt ?? 0;
   if (!selectedWorkers.length && Date.now() - selectedSeen >= 24_000) {
     return { status: 503, error: 'Open your selected browser with the Zyro Local extension enabled. Zyro can open a ChatGPT tab for you.' };
   }
@@ -508,12 +513,12 @@ async function handleRequest(req, res) {
     return send(res, 200, { stopped: true });
   }
   if (req.method === 'GET' && path === '/api/status') {
-    const connected = workers.size > 0 || Date.now() - workerSeen < 24_000;
-    const hasChatTab = workers.size > 0
-      ? [...workers.values()].some((worker) => worker.hasTab)
-      : connected && lastWorkerHadTab;
-    const tabStatus = workers.size
-      ? [...workers.values()].find((worker) => worker.hasTab)?.tabStatus : lastTabStatus;
+    const eligible = [...workers.values()].filter(matchesPreferredBrowser);
+    const last = lastPreferredWorker();
+    const connected = eligible.length > 0 || Date.now() - (last?.seenAt ?? 0) < 24_000;
+    const selected = eligible.length ? eligible.find((worker) => worker.hasTab) : last;
+    const hasChatTab = connected && Boolean(selected?.hasTab);
+    const tabStatus = selected?.tabStatus;
     return send(res, 200, { connected, hasChatTab, tabStatus: hasChatTab ? tabStatus : undefined,
       jobInProgress: activeJob ? true : undefined });
   }
@@ -560,12 +565,13 @@ async function handleRequest(req, res) {
       ? req.headers['x-zyro-worker-browser'] : undefined;
     const backgroundSupport = req.headers['x-zyro-worker-background'] === '1';
     lastWorkerBrowser = workerBrowser;
-    workerSeenByBrowser.set(workerBrowser ?? 'legacy', workerSeen);
     lastWorkerHadTab = hasTab;
     lastTabStatus = tabStatus;
     if (supportsNewChat) newChatWorkerSeen = workerSeen;
     if (supportsAttachments) attachmentWorkerSeen = workerSeen;
-    workers.set(res, { supportsNewChat, hasTab, tabStatus, guarded, supportsAttachments, browser: workerBrowser, backgroundSupport });
+    const report = { supportsNewChat, hasTab, tabStatus, guarded, supportsAttachments, browser: workerBrowser, backgroundSupport, seenAt: workerSeen };
+    workerReports.set(workerBrowser ?? 'legacy', report);
+    workers.set(res, report);
     if (openChatRequested && backgroundSupport && !activeJob && (preferredBrowser === 'auto' || workerBrowser === preferredBrowser)) {
       openChatRequested = false;
       workers.delete(res);

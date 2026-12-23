@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/1yf5yvocqyjmn.css","style"]
-:HL["/_next/static/chunks/28c8xzs-pr0xr.css","style"]
+:HL["/_next/static/chunks/40-aznpvkjugs.css","style"]
+:HL["/_next/static/chunks/2yhfj0sl_racw.css","style"]
 :HL["/assets/zyro-wordmark.webp","image"]
 :HL["/assets/zyro-app-preview.webp","image"]
 :HL["/assets/chrome-logo.png","image"]
@@ -7,4 +7,4 @@
 :HL["/assets/brave-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"setup","h":96,"c":"$Q2"}]]
-0:{"b":"x7i778LoQCPjoMDC1VjLQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Edl24VIZhtMhUMPA2jqEU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

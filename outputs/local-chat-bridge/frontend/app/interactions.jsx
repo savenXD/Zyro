@@ -5,7 +5,7 @@ import Lenis from 'lenis';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUp, Check, CircleAlert, Copy, Download, MessageSquare, Paperclip, X } from 'lucide-react';
-import { localOrigin } from './local-api';
+import { controlOrigin, localOrigin } from './local-api';
 import { fileType, inputExtensions, maxFileBytes, maxFiles } from './attachments.mjs';
 import { clearPendingJob, followPlaygroundJob, getPendingJob, getPlaygroundConnection } from './playground-relay';
 
@@ -129,8 +129,8 @@ export function Playground() {
       <h2>Open Zyro on your computer.</h2>
       <p>Start Zyro Local to send messages through your own ChatGPT browser session.</p>
       <div className="suggestions">
-        <a className="playground-local-link" href={localOrigin + '/playground/'}>Open local playground</a>
-        <a className="playground-local-link" href="/setup/">Set up Zyro</a>
+        <a className="action action-solid" href="/setup/">Set up Zyro</a>
+        <a className="action action-outline" href={localOrigin + '/playground/'}>Open local Playground</a>
       </div>
     </div>
   </section>;
@@ -140,7 +140,7 @@ function LocalPlayground() {
   const [prompt, setPrompt] = useState('');
   const [files, setFiles] = useState(emptyFiles);
   const picker = useRef();
-  const [connection, setConnection] = useState({ state: 'offline', text: 'Checking connection…' });
+  const [connection, setConnection] = useState({ state: 'checking', text: 'Checking connection…' });
   const [turns, setTurns] = useState([]);
   const [recovery, setRecovery] = useState(null);
   const pending = useRef();
@@ -148,6 +148,19 @@ function LocalPlayground() {
   const transcript = useRef();
   const followLatest = useRef(true);
   const latest = turns.at(-1);
+  const ready = connection.state === 'ready';
+  const setupHref = { disconnected: '/setup/#install-extension', offline: controlOrigin + '/' }[connection.state];
+  const setupLink = setupHref && <a className="action action-solid action-small" href={setupHref}
+    target={turns.length || connection.state === 'offline' ? '_blank' : undefined} rel="noopener">
+    {connection.state === 'offline' ? 'Open Zyro control panel' : 'Connect the API'}
+  </a>;
+  const emptyMessage = {
+    ready: 'Messages go to the ChatGPT tab connected to Zyro.',
+    checking: 'Checking for the local relay and browser extension.',
+    disconnected: 'Open your ChatGPT browser with the Zyro Local extension enabled. Once it connects, you can send a message here.',
+    offline: 'Click Start API in the control panel. If the panel is closed, open Start Zyro from your extracted download first.',
+    pending: connection.text,
+  }[connection.state];
 
   useEffect(() => {
     const scroll = transcript.current;
@@ -156,6 +169,7 @@ function LocalPlayground() {
 
   useEffect(() => {
     const controller = new AbortController();
+    let timer;
     async function refresh() {
       try {
         const status = await getPlaygroundConnection(controller.signal);
@@ -163,15 +177,15 @@ function LocalPlayground() {
       } catch {
         if (!controller.signal.aborted) setConnection({ state: 'offline', text: 'Local relay unavailable' });
       }
+      if (!controller.signal.aborted) timer = setTimeout(refresh, 4000);
     }
     void refresh();
     const saved = getPendingJob();
     if (saved) void runJob(saved);
-    const interval = setInterval(refresh, 4000);
     return () => {
       controller.abort();
       pending.current?.abort();
-      clearInterval(interval);
+      clearTimeout(timer);
     };
   }, []);
 
@@ -228,7 +242,7 @@ function LocalPlayground() {
 
   function send(event) {
     event.preventDefault();
-    if (!recovery && prompt.trim()) void runJob(crypto.randomUUID(), prompt.trim(), files.items);
+    if (ready && !recovery && prompt.trim()) void runJob(crypto.randomUUID(), prompt.trim(), files.items);
   }
 
   function addFiles(picked) {
@@ -256,7 +270,10 @@ function LocalPlayground() {
   return <section className="playground" aria-labelledby="playground-title">
     <div className="page-shell playground-bar">
       <h1 id="playground-title">Playground</h1>
-      <span className="connection" data-state={connection.state} role="status"><i aria-hidden />{connection.text}</span>
+      <div className="playground-status">
+        <span className="connection" data-state={connection.state} role="status"><i aria-hidden />{connection.text}</span>
+        {turns.length > 0 && setupLink}
+      </div>
     </div>
     <div className="chat-scroll" ref={transcript} tabIndex={turns.length ? 0 : undefined}
       role={turns.length ? 'region' : undefined} aria-label={turns.length ? 'Conversation history' : undefined} onScroll={(event) => {
@@ -266,10 +283,11 @@ function LocalPlayground() {
       {turns.length === 0 ? <div className="chat-empty">
         <span className="chat-empty-icon"><MessageSquare size={24} aria-hidden /></span>
         <h2>Start a conversation.</h2>
-        <p>Messages go to the ChatGPT tab connected to Zyro.</p>
-        <div className="suggestions" role="group" aria-label="Sample prompts">
+        <p>{emptyMessage}</p>
+        {setupLink}
+        {ready && <div className="suggestions" role="group" aria-label="Sample prompts">
           {suggestions.map((choice) => <button key={choice} type="button" onClick={() => { setPrompt(choice); input.current?.focus(); }}>{choice}</button>)}
-        </div>
+        </div>}
       </div> : <div className="chat-thread" role="log" aria-label="Conversation" aria-relevant="additions">
         <ol role="list">
           {turns.map((turn, index) => <li className="chat-turn" key={index}>
@@ -303,7 +321,7 @@ function LocalPlayground() {
       </div>}
     </div>
 
-    <div className="chat-compose">
+    <div className="chat-compose" hidden={!ready && turns.length === 0 && !prompt && files.items.length === 0}>
       {files.error && <p className="chat-file-error" role="alert">{files.error}</p>}
       <form onSubmit={send} className="chat-composer" onDragOver={(event) => {
         if (event.dataTransfer.types.includes('Files')) event.preventDefault();
@@ -334,7 +352,7 @@ function LocalPlayground() {
               if (text) setPrompt((value) => value + text);
             }
           }} rows={2} maxLength={16000} placeholder="Message ChatGPT…" required />
-        <button disabled={latest?.busy || Boolean(recovery) || !prompt.trim()} type="submit" className="chat-send" aria-label="Send" title="Send">
+        <button disabled={!ready || latest?.busy || Boolean(recovery) || !prompt.trim()} type="submit" className="chat-send" aria-label="Send" title="Send">
           <ArrowUp size={20} aria-hidden />
         </button>
       </form>

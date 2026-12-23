@@ -40,8 +40,9 @@ try {
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.evaluate(() => document.fonts.check('600 48px "DM Sans"')), true);
   assert.equal(await page.getByRole('textbox').count(), 0);
-  const hero = page.getByRole('region', { name: 'Turn your ChatGPT into an API.' });
-  const heading = hero.getByRole('heading', { level: 1, name: 'Turn your ChatGPT into an API.' });
+  const heroTitle = 'Turn your ChatGPT tab into an API.';
+  const hero = page.getByRole('region', { name: heroTitle });
+  const heading = hero.getByRole('heading', { level: 1, name: heroTitle });
   await heading.waitFor();
   await hero.getByText('Send prompts from your code and get replies from your signed-in ChatGPT session through a local, OpenAI-compatible endpoint.', { exact: true }).waitFor();
   assert.equal(await heading.evaluate((el) => getComputedStyle(el).animationName), 'zyro-enter');
@@ -229,11 +230,18 @@ try {
   })));
   const captionLayer = await gallery.locator('.case-caption').evaluate(caption => {
     const cards = [...caption.parentElement.querySelectorAll('.case-card:has(.case-surface:not([hidden]))')];
-    return { caption: Number(getComputedStyle(caption).zIndex), cards: cards.map(card => Number(getComputedStyle(card).zIndex)) };
+    return {
+      caption: Number(getComputedStyle(caption).zIndex),
+      cards: cards.map(card => Number(getComputedStyle(card).zIndex)),
+      shadow: getComputedStyle(caption).textShadow,
+      backdrop: getComputedStyle(caption.querySelector('p'), '::before').content,
+    };
   });
-  assert.ok(captionLayer.cards.length > 1);
-  assert.ok(captionLayer.cards.every(layer => layer < captionLayer.caption),
-    'Orbiting cards stay behind the caption.');
+  assert.ok(captionLayer.cards.some(layer => layer > captionLayer.caption), 'Front cards cover the caption.');
+  assert.ok(captionLayer.cards.some(layer => layer < captionLayer.caption), 'Rear cards sit behind the caption.');
+  assert.notEqual(captionLayer.shadow, 'none');
+  assert.equal(captionLayer.backdrop, 'none');
+  assert.equal(await gallery.locator('.case-progress').count(), 0);
   const captionMotion = () => gallery.locator('.case-caption').evaluate(caption => {
     const style = getComputedStyle(caption);
     return { opacity: Number(style.opacity), y: new DOMMatrixReadOnly(style.transform).m42 };
@@ -330,6 +338,9 @@ try {
   await navigation.getByRole('link', { name: 'Docs', exact: true }).click();
   await page.waitForURL('**/docs/');
   await page.getByRole('heading', { name: 'Connect a project.', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Check your connection', exact: true }).waitFor();
+  assert.equal(await page.getByRole('link', { name: 'local Playground', exact: true }).first().getAttribute('href'),
+    'http://127.0.0.1:8765/playground/');
   await page.getByRole('button', { name: 'Copy Groq base URL' }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'http://127.0.0.1:8765');
 
@@ -340,10 +351,19 @@ try {
   assert.equal(download.suggestedFilename(), 'zyro-local-windows.zip');
   execFileSync('unzip', ['-tq', await download.path()]);
 
-  const next = fetch(origin + '/worker/next', { headers: { ...headers, 'X-Zyro-Worker-Tab-Status': 'ready' } }).then((res) => res.json());
   await navigation.getByRole('link', { name: 'Playground', exact: true }).click();
   await page.waitForURL('**/playground/');
+  await page.getByText('Browser extension disconnected', { exact: true }).waitFor();
+  const connect = page.getByRole('link', { name: 'Connect the API' });
+  assert.equal(await page.getByRole('textbox', { name: 'Prompt' }).count(), 0);
+  await connect.click();
+  await page.waitForURL('**/setup/#install-extension');
+  await page.getByRole('heading', { name: 'Connect your browser' }).waitFor();
+  await page.goBack({ waitUntil: 'domcontentloaded' });
+  await connect.waitFor();
+  const next = fetch(origin + '/worker/next', { headers: { ...headers, 'X-Zyro-Worker-Tab-Status': 'ready' } }).then((res) => res.json());
   await page.getByText('ChatGPT tab connected', { exact: true }).waitFor();
+  assert.equal(await connect.count(), 0);
   await page.getByRole('textbox', { name: 'Prompt' }).fill('Is the playground connected?');
   await page.getByRole('button', { name: 'Send' }).click();
   const job = await next;

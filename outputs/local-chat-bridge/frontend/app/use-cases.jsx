@@ -206,7 +206,7 @@ function renderOrbit(surfaces, geometry, progress) {
     bendSurface(mesh, .64 * bend);
     const scale = 1 - .12 * turn;
     card.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${roll}deg) rotateY(${yaw}deg) scale(${scale})`;
-    // Paint the overlapping cards in depth order.
+    // Sort the cards around the caption's layer at z-index 0.
     card.style.zIndex = Math.round(z + geometry.depth * .65);
   });
 }
@@ -309,7 +309,6 @@ export function UseCases() {
             </li>
           ))}
         </ul>
-        <div className="case-progress" aria-hidden="true" />
       </div>
     </div>
   </section>;

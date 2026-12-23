@@ -4,7 +4,7 @@ import { ChatGptCoin } from './site-art';
 import { JellyMascot } from './jelly-mascot';
 import { StealApiLink } from './site-frame';
 
-const heroTitle = ['Turn your ChatGPT', 'into an API.'];
+const heroTitle = ['Turn your ChatGPT tab', 'into an API.'];
 
 function HeroWords({ text }) {
   return text.split(' ').map((word, index) => (

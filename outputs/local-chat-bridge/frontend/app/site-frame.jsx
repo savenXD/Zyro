@@ -13,7 +13,7 @@ function Wordmark() {
 
 export function StealApiLink({ current }) {
   return <a className="steal-api" href="/setup/" aria-current={current === '/setup/' ? 'page' : undefined}>
-    <ArrowUpRight size={15} aria-hidden /> Steal API
+    <span className="steal-api-face"><ArrowUpRight size={15} aria-hidden /> Steal API</span>
   </a>;
 }
 
